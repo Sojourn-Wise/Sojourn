@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Sojourn — The best way to spend your money, wherever you are.</title>
+<title>Sojourn | Every dollar, well spent</title>
+<meta name="description" content="Set a budget, slide what matters, and Sojourn builds your trip plan. Every dollar accounted for, the best places first. Join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sojourn: the best way to spend your money, wherever you are.">
+<meta property="og:description" content="Set a budget, slide what matters, and Sojourn builds your trip plan. Join the waitlist.">
+<meta property="og:url" content="https://www.sojournwise.com/">
+<meta property="og:site_name" content="Sojourn">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.sojournwise.com/">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A2E'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23C8A96A'%3ES%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sojourn","url":"https://www.sojournwise.com/","description":"Sojourn helps you spend a budget on what matters most, for travel and for nights out."}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -16,7 +28,7 @@
     --bg-card:   #FFFFFF;
     --ink:       #1A1A2E;
     --ink-mid:   #4A4A5A;
-    --ink-light: #8A8A9A;
+    --ink-light: #6B6B7B;
     --brand:     #2C5F8C;
     --brand-mid: #1A3D5C;
     --accent:    #C8A96A;
@@ -148,7 +160,10 @@
   .nav-cta {
     background: var(--ink) !important;
     color: var(--bg) !important;
-    padding: 0.5rem 1.25rem !important;
+    padding: 0.75rem 1.25rem !important;
+    min-height: 44px;
+    display: inline-flex !important;
+    align-items: center;
     border-radius: var(--radius) !important;
     font-weight: 500 !important;
     letter-spacing: 0.02em !important;
@@ -164,7 +179,7 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 8rem 2rem 5rem;
+    padding: 8rem 2rem 8rem;
     position: relative;
   }
 
@@ -185,7 +200,9 @@
     text-align: left;
   }
 
+  html, body { overflow-x: clip; }
   .hero-demo {
+    min-width: 0;
     display: flex;
     justify-content: center;
     opacity: 0;
@@ -201,7 +218,7 @@
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: #7A5F26;
     background: var(--accent-lt);
     border: 1px solid rgba(200, 169, 106, 0.3);
     padding: 0.35rem 1rem;
@@ -233,7 +250,7 @@
     letter-spacing: -0.01em;
     color: var(--ink);
     max-width: 22ch;
-    margin: 0 0 1.5rem;
+    margin: 0 0 0.9rem;
     opacity: 0;
     transform: translateY(16px);
     animation: fadeUp 0.8s var(--ease) 0.35s forwards;
@@ -260,7 +277,7 @@
   .waitlist-form {
     display: flex;
     gap: 0;
-    max-width: 420px;
+    max-width: 480px;
     width: 100%;
     border: 1.5px solid var(--rule);
     border-radius: var(--radius-lg);
@@ -859,6 +876,50 @@
     }
     .sj-phone { max-width: 100%; }
   }
+
+  /* --- Differentiators + founder story --- */
+  .diff-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+  .diff-card { background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; }
+  .diff-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .diff-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 500; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.25; }
+  .diff-card p:last-child { font-size: 0.95rem; font-weight: 300; color: var(--ink-mid); line-height: 1.7; }
+  .story { background: var(--bg-warm); padding: 6rem 2rem; }
+  .story-inner { max-width: 680px; margin: 0 auto; }
+  .story-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--ink); margin-bottom: 1.25rem; line-height: 1.15; }
+  .story-inner p { font-size: 1.02rem; font-weight: 300; color: var(--ink-mid); line-height: 1.85; margin-bottom: 1rem; }
+  .story-inner .section-label { margin-bottom: 0.75rem; }
+  .story-close { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem !important; font-weight: 400 !important; color: var(--ink) !important; line-height: 1.5 !important; margin-top: 1.5rem; }
+  .story-link a { color: var(--brand); font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .story-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem !important; color: var(--ink) !important; margin-top: 1.25rem; }
+  @media (max-width: 768px) {
+    .story { padding: 4rem 1.5rem; }
+    .story-inner { max-width: 680px; margin: 0 auto; }
+    }
+
+  /* --- Use cases --- */
+  .usecases { background: var(--bg); padding: 6rem 2rem; text-align: center; }
+  .uc-inner { max-width: 1100px; margin: 0 auto; }
+  .usecases h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--ink); margin: 0.5rem 0 1rem; line-height: 1.15; }
+  .uc-sub { max-width: 52ch; margin: 0 auto 3rem; font-size: 1.02rem; font-weight: 300; color: var(--ink-mid); line-height: 1.8; }
+  .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 1.25rem; }
+  .uc-card { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; display: flex; align-items: flex-end; text-align: left; background: var(--grad); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .uc-card::before { content: ''; position: absolute; inset: 0; background: var(--photo, none) center / cover no-repeat; }
+  .uc-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,25,.78) 0%, rgba(10,10,25,.25) 55%, rgba(10,10,25,0) 100%); }
+  .uc-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,26,46,.18); }
+  .uc-text { position: relative; z-index: 1; padding: 1.6rem; color: #fff; }
+  .uc-kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+  .uc-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; line-height: 1.15; margin-bottom: .55rem; }
+  .uc-text p:last-child { font-size: .9rem; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.85); }
+  /* To use a real photo: add  style="--photo:url('images/your-photo.jpg')"  to the card. */
+  .uc-travel { --grad: linear-gradient(160deg, #3F7FB0 0%, #1A3D5C 100%); }
+  .uc-date   { --grad: linear-gradient(160deg, #B5624D 0%, #5A2E2A 100%); }
+  .uc-night  { --grad: linear-gradient(160deg, #4A4A7A 0%, #14142A 100%); }
+  .uc-local  { --grad: linear-gradient(160deg, #D8B974 0%, #7E6330 100%); }
+  @media (max-width: 768px) { .usecases { padding: 4rem 1.5rem; } .uc-card { aspect-ratio: 16 / 11; } }
+  .how-strip { padding: 2.5rem 2rem; background: var(--bg-warm); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .strip-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: flex; justify-content: center; gap: 1.5rem 3.5rem; flex-wrap: wrap; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--ink); }
+  .strip-steps span { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; color: #7A5F26; margin-right: 0.5rem; }
+  @media (max-width: 700px) { .how-strip { padding: 2rem 1.5rem; } .strip-steps { flex-direction: column; align-items: center; gap: 0.9rem; } }
 </style>
 </head>
 <body>
@@ -895,7 +956,7 @@
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">Sojourn<sup style="font-size: 0.45em; vertical-align: super; letter-spacing: 0; font-weight: 400; opacity: 0.6;">TM</sup></a>
+  <a href="/" class="nav-logo">Sojourn<sup style="font-size: 0.45em; vertical-align: super; letter-spacing: 0; font-weight: 400; opacity: 0.6;">TM</sup></a>
   <ul class="nav-links">
     <li><a href="#waitlist" class="nav-cta">Get early access</a></li>
   </ul>
@@ -905,13 +966,13 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <span class="hero-eyebrow">Be among the first to experience Sojourn</span>
-      <h1>Whether it's a big trip or a big night – finding the right place should never be <em>the hard part.</em></h1>
+      <span class="hero-eyebrow">Budget-smart travel &amp; nights out</span>
+      <h1>Whether it's a big trip or a big night, finding the right place should never be <em>the hard part.</em></h1>
       <p class="hero-sub">
-        Great experiences are at your fingertips. Input your budget and your preferences. Let Sojourn handle the rest.
+        Great experiences are closer than you think. Tell Sojourn your budget and what matters, and it finds where to go.
       </p>
       <div class="waitlist-form" id="waitlist-form">
-        <input type="email" id="email-input" placeholder="Your email address" autocomplete="email">
+        <input type="email" id="email-input" aria-label="Email address" required placeholder="Your email address" autocomplete="email">
         <button type="button" onclick="handleWaitlist()">Reserve a spot for launch &nbsp; →</button>
       </div>
       <div class="success-msg" id="success-msg">
@@ -942,8 +1003,8 @@
             <div class="sj-slider-meta">
               <span class="sj-cat-name">Stays</span>
               <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-stays">$1,200</span>
-                <span class="sj-cat-pct" id="lp-pct-stays">40%</span>
+                <span class="sj-cat-amt" id="lp-amt-stays">$900</span>
+                <span class="sj-cat-pct" id="lp-pct-stays">30%</span>
               </div>
             </div>
             <div class="sj-track">
@@ -1013,35 +1074,40 @@
             <span class="sj-total-label">Total allocated</span>
             <span class="sj-remaining good" id="lp-remaining">$3,000 / $3,000</span>
           </div>
-          <button class="sj-cta">Optimize my plan →</button>
+          <button class="sj-cta" onclick="window.location.href='plan.html'">Optimize my plan →</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="how" id="how">
-  <div class="how-inner">
-    <div class="how-header">
-      <p class="section-label">How it works</p>
-      <h2>Three Steps. One Perfect Plan.</h2>
-    </div>
-    <div class="how-steps">
-      <div class="step" data-reveal>
-        <div class="step-num">01</div>
-        <h3 class="step-title">Set Your Budget</h3>
-        <p class="step-desc">Pick a number... any number.</p>
+<!-- HOW IT WORKS (slim strip) -->
+<section class="how how-strip" id="how">
+  <ol class="strip-steps" data-reveal>
+    <li><span>01</span> Set your budget</li>
+    <li><span>02</span> Slide what matters</li>
+    <li><span>03</span> See your plan</li>
+  </ol>
+</section>
+
+<!-- USE CASES -->
+<section class="usecases" id="usecases">
+  <div class="uc-inner">
+    <p class="section-label">Use cases</p>
+    <h2>Whatever you're planning.</h2>
+    <p class="uc-sub">A week abroad or dinner down the street.</p>
+    <div class="uc-grid">
+      <div class="uc-card uc-travel" data-reveal>
+        <div class="uc-text"><p class="uc-kicker">Travel</p><h3>Plan the perfect getaway.</h3><p>A weekend in New York or a week abroad. Set your budget and go.</p></div>
       </div>
-      <div class="step" data-reveal>
-        <div class="step-num">02</div>
-        <h3 class="step-title">Choose Your Priorities</h3>
-        <p class="step-desc">Slide and weight what matters, ignore what doesn't.</p>
+      <div class="uc-card uc-date" data-reveal>
+        <div class="uc-text"><p class="uc-kicker">Date nights</p><h3>Make every dollar count.</h3><p>Dinner, drinks, and a plan, without the dozen tabs.</p></div>
       </div>
-      <div class="step" data-reveal>
-        <div class="step-num">03</div>
-        <h3 class="step-title">Optimize</h3>
-        <p class="step-desc">No spreadsheets. No tabs. No second-guessing. Just the best plan for your money.</p>
+      <div class="uc-card uc-night" data-reveal>
+        <div class="uc-text"><p class="uc-kicker">Nights out</p><h3>Find where to go tonight.</h3><p>Great places that fit what you want to spend.</p></div>
+      </div>
+      <div class="uc-card uc-local" data-reveal>
+        <div class="uc-text"><p class="uc-kicker">Everyday finds</p><h3>Spend on what matters.</h3><p>Your next favorite coffee shop is closer than you think.</p></div>
       </div>
     </div>
   </div>
@@ -1050,49 +1116,43 @@
 <!-- PROOF STRIP -->
 <section class="proof">
   <p class="section-label" style="margin-bottom: 2rem;">Why Sojourn</p>
-  <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; color: var(--ink); max-width: 28ch; margin: 0 auto 0.75rem; line-height: 1.35;">The best places are waiting for you. We make sure you find them.</p>
-  <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 300; color: var(--ink-mid); max-width: 28ch; margin: 0 auto 3.5rem; line-height: 1.4; font-style: italic;">Every dollar deserves a good story.</p>
+  <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; color: var(--ink); max-width: 28ch; margin: 0 auto 0.75rem; line-height: 1.35;">It's not about spending less. It's about experiencing more.</p>
+  <p style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 300; color: var(--ink-mid); max-width: 38ch; margin: 0 auto 3.5rem; line-height: 1.4; font-style: italic;">A weekend away. A spontaneous night out. A long-awaited vacation. Whatever you're planning, Sojourn helps you decide where your money goes.</p>
 
-  <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; justify-items: center;">
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">I've heard a lot of travel ideas. This is the first one I want to use right now.</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— Justin, Chicago</p>
+  <div class="diff-grid">
+    <div class="diff-card" data-reveal>
+      <p class="diff-num">01</p>
+      <h3>Built around you</h3>
+      <p>Two people, the same budget, different plans. Sojourn weights what you care about, not just what's popular.</p>
     </div>
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">Six apps just to plan a weekend... is it even worth it? Something needed to change — this is it.</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— Marcus, New York</p>
+    <div class="diff-card" data-reveal>
+      <p class="diff-num">02</p>
+      <h3>Best first, not cheapest first</h3>
+      <p>Most tools chase the lowest price. Sojourn starts with the best places that fit your budget, so you get the splurge and the hidden gem.</p>
     </div>
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">It adjusts in real time, anywhere!</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— Ava, San Francisco</p>
+    <div class="diff-card" data-reveal>
+      <p class="diff-num">03</p>
+      <h3>Balance, built in</h3>
+      <p>Dining, stays, experiences, social and wellness each get their own share, so one category never crowds out the rest.</p>
     </div>
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">I spend more time planning and changing a trip than enjoying it. Having a tool that allows me to be spontaneous and successful anywhere I go... now that's a win.</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— James, Chicago</p>
-    </div>
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">I stopped trusting the group chat for restaurant recommendations years ago. This is the answer.</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— Priya, Los Angeles</p>
-    </div>
-
-    <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.75rem 2rem; text-align: left; position: relative; display: flex; flex-direction: column; width: 100%;">
-      <span style="font-size: 2.5rem; font-family: 'Cormorant Garamond', serif; color: var(--brand); opacity: 0.25; line-height: 1; position: absolute; top: 0.75rem; left: 1.25rem;">"</span>
-      <p style="font-size: 0.95rem; font-weight: 300; color: var(--ink); line-height: 1.75; font-style: italic; padding-top: 0.75rem; flex: 1;">Sometimes you just want to walk out your front door and end up at the highest rated spot. Sojourn makes that possible.</p>
-      <p style="margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">— Derek, Miami</p>
-    </div>
-
   </div>
 </section>
+
+<!-- FOUNDER STORY -->
+<section class="story" id="story">
+  <div class="story-inner" data-reveal>
+    <p class="section-label">Why I built this</p>
+    <h2>Discover the world around you.</h2>
+    <p>I fly forty-plus times a year, and no matter where I land, I run into the same problem: figuring out where to go, what to do, and where to find the places actually worth experiencing.</p>
+    <p>In Chicago, I have my spots. The restaurants I love, the places I go, the hidden gems I've found over the years. But everywhere else, I'm starting from scratch. And even at home, finding the right place for the right occasion can mean a dozen tabs, endless scrolling, and a lot of second-guessing.</p>
+    <p>That's why I built Sojourn.</p>
+    <p>Sojourn is an everyday discovery app that helps you find the best places and experiences, wherever you are and whatever you're looking for. Tell it your budget, what matters to you, and what kind of experience you want. Sojourn brings everything together, finding the best places to eat, stay, shop, explore, and experience life, balancing all the things you care about.</p>
+    <p>It's not just for planning your next trip. It's for deciding where to grab dinner tonight, finding your next favorite coffee shop, planning a weekend, discovering a new city, or making the most of somewhere you've never been.</p>
+    <p>I got my love of exploring the world from my dad, who always told me to see as much of it as I could. I believe that shouldn't be reserved for people who travel constantly or have hours to plan. Everyone deserves to discover incredible places, make the most of where they are, and experience more of what the world has to offer.</p>
+    <p class="story-close">That's Sojourn. A better way to discover the world around you, wherever life takes you.</p>
+    <p class="story-sign">Chris Wise, founder &middot; Chicago</p>
+  </div>
+  </section>
 
 <!-- BOTTOM CTA -->
 <section class="bottom-cta" id="waitlist">
@@ -1101,7 +1161,7 @@
   <p>Reserve your spot now. Be there before everyone else.</p>
 
   <div class="waitlist-form" id="waitlist-form-2">
-    <input type="email" id="email-input-2" placeholder="Your email address" autocomplete="email">
+    <input type="email" id="email-input-2" aria-label="Email address" required placeholder="Your email address" autocomplete="email">
     <button type="button" onclick="handleWaitlist2()">Reserve a spot for launch &nbsp; →</button>
   </div>
 
@@ -1110,17 +1170,14 @@
     <span>You're on the list! Wherever you're headed next — Sojourn will be ready.</span>
   </div>
 
-  <p class="hero-fine" style="margin-top: 1rem; opacity: 1;">No credit card. No commitment. Cancel anytime.</p>
+  <p class="hero-fine" style="margin-top: 1rem; opacity: 1;">Free early access. No credit card. Just launch news, no spam.</p>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <a href="#" class="footer-logo">Sojourn</a>
+  <a href="/" class="footer-logo">Sojourn</a>
   <p class="footer-copy">© 2026 Sojourn. All rights reserved. Patent pending.</p>
   <ul class="footer-links">
-    <li><a href="#">Privacy</a></li>
-    <li><a href="#">Terms</a></li>
-    <li><a href="#">Contact</a></li>
   </ul>
 </footer>
 
@@ -1145,27 +1202,37 @@
   // Klaviyo integration
   const KLAVIYO_COMPANY_ID = 'Xnw8qN';
 
+  // Returns true only if Klaviyo accepted the signup (it answers 202 on success).
   async function subscribeToKlaviyo(email) {
     try {
-      await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=Xnw8qN', {
+      const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_COMPANY_ID, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'revision': '2023-02-22'
-        },
+        headers: { 'Content-Type': 'application/json', 'revision': '2024-10-15' },
         body: JSON.stringify({
           data: {
             type: 'subscription',
             attributes: {
-              list_id: 'ShJK5T',
-              email: email
-            }
+              custom_source: 'sojournwise.com waitlist',
+              profile: { data: { type: 'profile', attributes: { email: email } } }
+            },
+            relationships: { list: { data: { type: 'list', id: 'ShJK5T' } } }
           }
         })
       });
-    } catch(e) {
+      return res.ok;
+    } catch (e) {
       console.log('Klaviyo error:', e);
+      return false;
     }
+  }
+
+  function waitlistFailed(inputId) {
+    const inp = document.getElementById(inputId);
+    const old = inp.placeholder;
+    inp.value = '';
+    inp.placeholder = "That didn't go through. Please try again.";
+    inp.style.borderColor = '#E24B4A';
+    setTimeout(() => { inp.placeholder = old; inp.style.borderColor = ''; }, 4000);
   }
 
   // Waitlist form 1
@@ -1176,7 +1243,7 @@
       setTimeout(() => document.getElementById('email-input').style.borderColor = '', 1500);
       return;
     }
-    await subscribeToKlaviyo(email);
+    if (!(await subscribeToKlaviyo(email))) { waitlistFailed('email-input'); return; }
     document.getElementById('waitlist-form').style.display = 'none';
     document.getElementById('success-msg').classList.add('visible');
     document.querySelector('.hero-fine').style.display = 'none';
@@ -1190,7 +1257,7 @@
       setTimeout(() => document.getElementById('email-input-2').style.borderColor = '', 1500);
       return;
     }
-    await subscribeToKlaviyo(email);
+    if (!(await subscribeToKlaviyo(email))) { waitlistFailed('email-input-2'); return; }
     document.getElementById('waitlist-form-2').style.display = 'none';
     document.getElementById('success-msg-2').classList.add('visible');
   }
@@ -1201,11 +1268,22 @@
   let lpVals = { stays: 30, dining: 25, experiences: 15, nightlife: 10, wellness: 20 };
   let lpPrev = { ...lpVals };
 
+  let lpLast = null;
+
   function lpRender() {
+    // Round each share, then make sure the total is exactly 100.
+    // Any leftover point goes to the largest category the user did NOT just move.
+    const shown = {};
     let total = 0;
+    lpCats.forEach(c => { shown[c] = Math.round(lpVals[c]); total += shown[c]; });
+    const diff = 100 - total;
+    if (diff !== 0) {
+      const pool = lpCats.filter(c => c !== lpLast);
+      const largest = pool.reduce((a, b) => shown[b] > shown[a] ? b : a);
+      shown[largest] += diff;
+    }
     lpCats.forEach(c => {
-      const v = Math.round(lpVals[c]);
-      total += v;
+      const v = shown[c];
       const amt = Math.round(LP_BUDGET * v / 100);
       document.getElementById('lp-fill-' + c).style.width = v + '%';
       document.getElementById('lp-thumb-' + c).style.left = v + '%';
@@ -1213,8 +1291,7 @@
       document.getElementById('lp-amt-' + c).textContent = '$' + amt.toLocaleString();
       document.getElementById('lp-pct-' + c).textContent = v + '%';
     });
-    const allocated = Math.round(LP_BUDGET * total / 100);
-    document.getElementById('lp-remaining').textContent = '$' + allocated.toLocaleString() + ' / $' + LP_BUDGET.toLocaleString();
+    document.getElementById('lp-remaining').textContent = '$' + LP_BUDGET.toLocaleString() + ' / $' + LP_BUDGET.toLocaleString();
     document.getElementById('lp-remaining').className = 'sj-remaining good';
   }
 
@@ -1242,6 +1319,7 @@
     }
 
     lpPrev = { ...lpVals };
+    lpLast = movedCat;
     lpRender();
   }
 
