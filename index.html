@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Sojourn | Every dollar, well spent</title>
-<meta name="description" content="Set a budget, slide what matters, and Sojourn builds your trip plan. Every dollar accounted for, the best places first. Join the waitlist.">
+<meta name="description" content="Tell Sojourn your budget and what matters most, and it finds the best places to spend it. For dinner tonight or a week abroad. Join the waitlist.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sojourn: the best way to spend your money, wherever you are.">
-<meta property="og:description" content="Set a budget, slide what matters, and Sojourn builds your trip plan. Join the waitlist.">
+<meta property="og:description" content="Tell Sojourn your budget and what matters most, and it finds the best places to spend it. For dinner tonight or a week abroad. Join the waitlist.">
 <meta property="og:url" content="https://www.sojournwise.com/">
 <meta property="og:site_name" content="Sojourn">
 <meta name="twitter:card" content="summary">
@@ -911,10 +911,10 @@
   .uc-text h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; font-weight: 400; line-height: 1.15; margin-bottom: .55rem; }
   .uc-text p:last-child { font-size: .9rem; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.85); }
   /* To use a real photo: add  style="--photo:url('images/your-photo.jpg')"  to the card. */
-  .uc-travel { --grad: radial-gradient(120% 120% at 22% 15%, #BFD0FF 0%, #6F8CFF 45%, #3757E6 100%); }
-  .uc-date   { --grad: radial-gradient(120% 120% at 22% 15%, #FFD9CC 0%, #FF9B82 45%, #E5532F 100%); }
-  .uc-night  { --grad: radial-gradient(120% 120% at 22% 15%, #DCD6FF 0%, #A99BFF 45%, #6A58E8 100%); }
-  .uc-local  { --grad: radial-gradient(120% 120% at 22% 15%, #CFF5E6 0%, #6FDDB6 45%, #1B8F65 100%); }
+  .uc-travel { --grad: radial-gradient(120% 120% at 22% 15%, #D5DDF7 0%, #8497E6 50%, #4559B8 100%); }
+  .uc-date   { --grad: radial-gradient(120% 120% at 22% 15%, #F6DDD5 0%, #E59A86 50%, #B4553F 100%); }
+  .uc-night  { --grad: radial-gradient(120% 120% at 22% 15%, #E2DEF6 0%, #A49BE0 50%, #6458B8 100%); }
+  .uc-local  { --grad: radial-gradient(120% 120% at 22% 15%, #D9F0E5 0%, #79C6A5 50%, #2F7F62 100%); }
   @media (max-width: 768px) { .usecases { padding: 4rem 1.5rem; } .uc-card { aspect-ratio: 16 / 11; } }
   .how-strip { padding: 2.5rem 2rem; background: var(--bg-warm); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .strip-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: flex; justify-content: center; gap: 1.5rem 3.5rem; flex-wrap: wrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--ink); }
@@ -960,12 +960,12 @@
   .sj-track { height: 6px; border-radius: 6px; background: #EDF1F7; }
   .sj-fill { border-radius: 6px; }
   .sj-thumb { width: 14px; height: 14px; background: #fff; box-shadow: 0 1px 4px rgba(28,40,80,.25); }
-  #lp-fill-dining{background:#FF7A5C} #lp-amt-dining{color:#E5532F} #lp-thumb-dining{border-color:#FF7A5C}
-  #lp-fill-stays{background:#4C6FFF} #lp-amt-stays{color:#3757E6} #lp-thumb-stays{border-color:#4C6FFF}
-  #lp-fill-transport{background:#20B2C4} #lp-amt-transport{color:#12808F} #lp-thumb-transport{border-color:#20B2C4}
-  #lp-fill-experiences{background:#8B7BFF} #lp-amt-experiences{color:#6A58E8} #lp-thumb-experiences{border-color:#8B7BFF}
-  #lp-fill-nightlife{background:#FFB13D} #lp-amt-nightlife{color:#B36B00} #lp-thumb-nightlife{border-color:#FFB13D}
-  #lp-fill-wellness{background:#37C892} #lp-amt-wellness{color:#1B8F65} #lp-thumb-wellness{border-color:#37C892}
+  #lp-fill-dining{background:#E59A86} #lp-amt-dining{color:#B4553F} #lp-thumb-dining{border-color:#E59A86}
+  #lp-fill-stays{background:#8497E6} #lp-amt-stays{color:#4559B8} #lp-thumb-stays{border-color:#8497E6}
+  #lp-fill-transport{background:#6DB8C2} #lp-amt-transport{color:#2A7F8C} #lp-thumb-transport{border-color:#6DB8C2}
+  #lp-fill-experiences{background:#A49BE0} #lp-amt-experiences{color:#6458B8} #lp-thumb-experiences{border-color:#A49BE0}
+  #lp-fill-nightlife{background:#E6BC73} #lp-amt-nightlife{color:#8C6420} #lp-thumb-nightlife{border-color:#E6BC73}
+  #lp-fill-wellness{background:#79C6A5} #lp-amt-wellness{color:#2F7F62} #lp-thumb-wellness{border-color:#79C6A5}
   .sj-cta { background: var(--brand); color: #fff; border-radius: 100px; padding: 12px; font-weight: 700; font-size: 12px; }
   .sj-remaining.good { background: #EEF2FF; color: #3757E6; border-color: #C9D5FF; }
   footer { background: transparent; }
@@ -975,6 +975,50 @@
   .nav-cta:hover, .waitlist-form button:hover, .sj-cta:hover { background: #3757E6 !important; }
   .waitlist-form button { min-height: 44px; }
   @media (max-width: 480px) { .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0.06em; padding: 0.35rem 0.8rem; } }
+  .sj-party { display:flex; align-items:center; justify-content:space-between; margin: 4px 0 2px; }
+  .sj-party-lbl { font-size: 11px; font-weight: 700; color: #5A6474; }
+  .sj-step { display:flex; align-items:center; gap:2px; background:#F7F9FE; border:1px solid #EDF1F7; border-radius:100px; padding:2px; }
+  .sj-step button { width:26px; height:26px; border:none; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(28,40,80,.12); color:#3757E6; font-size:15px; font-weight:800; line-height:1; cursor:pointer; }
+  .sj-step span { min-width:62px; text-align:center; font-size:11px; font-weight:800; color:#171A21; }
+  .sj-party-top { margin: 12px 0 2px; }
+  a.uc-card { text-decoration: none; color: inherit; cursor: pointer; }
+  .uc-try { display: inline-block; margin-top: .8rem; font-size: .8rem; font-weight: 700; color: #fff; opacity: .95; }
+  .uc-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  /* use-case grid: 4 across, then 2x2, then 1 column. Text blocks share fixed heights so every card lines up. */
+  .uc-grid { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 999px) {
+    .uc-grid { grid-template-columns: repeat(2, 1fr); }
+    .uc-card { aspect-ratio: 1 / 1; }
+  }
+  @media (max-width: 559px) {
+    .uc-grid { grid-template-columns: 1fr; }
+    .uc-card { aspect-ratio: 4 / 3; }
+    .uc-text h3 { font-size: 1.45rem; }
+  }
+  /* fixed-height text block, anchored to the bottom, so kicker/headline/description/link sit at the same spot on every card */
+  .uc-card { --uc-h: 17rem; min-height: calc(var(--uc-h) + 3.2rem); }
+  .uc-text { display: flex; flex-direction: column; height: var(--uc-h); width: 100%; }
+  .uc-text h3 { min-height: calc(2 * 1.15em); flex: none; }
+  .uc-text > p:not(.uc-kicker) { flex: 1; min-height: 0; }
+  @media (max-width: 999px) { .uc-card { --uc-h: 15rem; } }
+  @media (max-width: 559px) { .uc-card { --uc-h: 14rem; aspect-ratio: auto; } }
+  /* cards: back to the original proportions, text block pinned so the $ lines align across cards */
+  .uc-card { --uc-h: 14rem; min-height: calc(var(--uc-h) + 3.2rem); aspect-ratio: 4 / 5; }
+  .uc-text { height: var(--uc-h); }
+  @media (max-width: 999px) { .uc-card { --uc-h: 12.5rem; min-height: 0; aspect-ratio: 5 / 4; } }
+  @media (max-width: 559px) { .uc-card { --uc-h: 11.5rem; aspect-ratio: auto; min-height: calc(var(--uc-h) + 3.2rem); } }
+  .uc-card:hover { transform: translateY(-4px); }
+  /* dictionary line */
+  .dict { font-size: 0.95rem; color: var(--ink-mid); margin: 0 auto 2.5rem; max-width: 44ch; text-align: center; line-height: 1.5; }
+  .dict-w { font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+  .dict-p { color: var(--ink-light); margin: 0 0.15rem; }
+  .dict-t { font-style: italic; color: var(--ink-light); margin-right: 0.2rem; }
+  .dict-d { color: var(--ink-mid); }
+  @media (max-width: 900px) { .dict { text-align: center; } }
+  /* shorter cards: height follows the text, no empty top */
+  .uc-card { --uc-h: 13rem; aspect-ratio: auto; min-height: calc(var(--uc-h) + 3.2rem); }
+  @media (max-width: 999px) { .uc-card { --uc-h: 12.5rem; aspect-ratio: auto; min-height: calc(var(--uc-h) + 3.2rem); } }
+  @media (max-width: 559px) { .uc-card { --uc-h: 12rem; } }
 </style>
 </head>
 <body>
@@ -1037,7 +1081,7 @@
       <p class="hero-fine">Early access is free. No credit card required.</p>
     </div>
     <div class="hero-demo">
-      <div class="sj-phone">
+      <div class="sj-phone" id="demo">
         <div class="sj-accent-bar"></div>
         <div class="sj-statusbar">
           <span>9:41</span><span>SOJOURN</span><span>●●●</span>
@@ -1045,10 +1089,19 @@
         <div class="sj-header">
           <div class="sj-trip-row">
             <span class="sj-dest">Chicago, IL</span>
+            <span class="sj-nights" id="lp-when">Tonight</span>
           </div>
           <div class="sj-budget-display">
-            <span class="sj-budget-num">$1,500</span>
+            <span class="sj-budget-num" id="lp-budget-num">$100</span>
             <span class="sj-budget-label">total budget</span>
+          </div>
+          <div class="sj-party sj-party-top">
+            <span class="sj-party-lbl">Who's coming</span>
+            <div class="sj-step">
+              <button type="button" id="lp-ppl-minus" aria-label="Fewer people">&minus;</button>
+              <span id="lp-ppl-n">Just me</span>
+              <button type="button" id="lp-ppl-plus" aria-label="More people">+</button>
+            </div>
           </div>
         </div>
         <div class="sj-body">
@@ -1057,77 +1110,49 @@
             <div class="sj-slider-meta">
               <span class="sj-cat-name">Dining</span>
               <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-dining">$375</span>
-                <span class="sj-cat-pct" id="lp-pct-dining">25%</span>
+                <span class="sj-cat-amt" id="lp-amt-dining">$30</span>
+                <span class="sj-cat-pct" id="lp-pct-dining">30%</span>
               </div>
             </div>
             <div class="sj-track">
-              <div class="sj-fill" id="lp-fill-dining" style="width:25%"></div>
-              <div class="sj-thumb" id="lp-thumb-dining" style="left:25%"></div>
-              <input type="range" class="sj-input" id="lp-sl-dining" min="0" max="100" value="25" step="1">
-            </div>
-          </div>
-          <div class="sj-slider-row">
-            <div class="sj-slider-meta">
-              <span class="sj-cat-name">Stays</span>
-              <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-stays">$300</span>
-                <span class="sj-cat-pct" id="lp-pct-stays">20%</span>
-              </div>
-            </div>
-            <div class="sj-track">
-              <div class="sj-fill" id="lp-fill-stays" style="width:20%"></div>
-              <div class="sj-thumb" id="lp-thumb-stays" style="left:20%"></div>
-              <input type="range" class="sj-input" id="lp-sl-stays" min="0" max="100" value="20" step="1">
-            </div>
-          </div>
-          <div class="sj-slider-row">
-            <div class="sj-slider-meta">
-              <span class="sj-cat-name">Transport</span>
-              <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-transport">$225</span>
-                <span class="sj-cat-pct" id="lp-pct-transport">15%</span>
-              </div>
-            </div>
-            <div class="sj-track">
-              <div class="sj-fill" id="lp-fill-transport" style="width:15%"></div>
-              <div class="sj-thumb" id="lp-thumb-transport" style="left:15%"></div>
-              <input type="range" class="sj-input" id="lp-sl-transport" min="0" max="100" value="15" step="1">
-            </div>
-          </div>
-          <div class="sj-slider-row">
-            <div class="sj-slider-meta">
-              <span class="sj-cat-name">Experiences</span>
-              <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-experiences">$225</span>
-                <span class="sj-cat-pct" id="lp-pct-experiences">15%</span>
-              </div>
-            </div>
-            <div class="sj-track">
-              <div class="sj-fill" id="lp-fill-experiences" style="width:15%"></div>
-              <div class="sj-thumb" id="lp-thumb-experiences" style="left:15%"></div>
-              <input type="range" class="sj-input" id="lp-sl-experiences" min="0" max="100" value="15" step="1">
+              <div class="sj-fill" id="lp-fill-dining" style="width:30%"></div>
+              <div class="sj-thumb" id="lp-thumb-dining" style="left:30%"></div>
+              <input type="range" class="sj-input" id="lp-sl-dining" min="0" max="100" value="30" step="1">
             </div>
           </div>
           <div class="sj-slider-row">
             <div class="sj-slider-meta">
               <span class="sj-cat-name">Social</span>
               <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-nightlife">$225</span>
-                <span class="sj-cat-pct" id="lp-pct-nightlife">15%</span>
+                <span class="sj-cat-amt" id="lp-amt-nightlife">$20</span>
+                <span class="sj-cat-pct" id="lp-pct-nightlife">20%</span>
               </div>
             </div>
             <div class="sj-track">
-              <div class="sj-fill" id="lp-fill-nightlife" style="width:15%"></div>
-              <div class="sj-thumb" id="lp-thumb-nightlife" style="left:15%"></div>
-              <input type="range" class="sj-input" id="lp-sl-nightlife" min="0" max="100" value="15" step="1">
+              <div class="sj-fill" id="lp-fill-nightlife" style="width:20%"></div>
+              <div class="sj-thumb" id="lp-thumb-nightlife" style="left:20%"></div>
+              <input type="range" class="sj-input" id="lp-sl-nightlife" min="0" max="100" value="20" step="1">
+            </div>
+          </div>
+          <div class="sj-slider-row">
+            <div class="sj-slider-meta">
+              <span class="sj-cat-name">Experiences</span>
+              <div class="sj-cat-vals">
+                <span class="sj-cat-amt" id="lp-amt-experiences">$20</span>
+                <span class="sj-cat-pct" id="lp-pct-experiences">20%</span>
+              </div>
+            </div>
+            <div class="sj-track">
+              <div class="sj-fill" id="lp-fill-experiences" style="width:20%"></div>
+              <div class="sj-thumb" id="lp-thumb-experiences" style="left:20%"></div>
+              <input type="range" class="sj-input" id="lp-sl-experiences" min="0" max="100" value="20" step="1">
             </div>
           </div>
           <div class="sj-slider-row">
             <div class="sj-slider-meta">
               <span class="sj-cat-name">Wellness</span>
               <div class="sj-cat-vals">
-                <span class="sj-cat-amt" id="lp-amt-wellness">$150</span>
+                <span class="sj-cat-amt" id="lp-amt-wellness">$10</span>
                 <span class="sj-cat-pct" id="lp-pct-wellness">10%</span>
               </div>
             </div>
@@ -1137,10 +1162,38 @@
               <input type="range" class="sj-input" id="lp-sl-wellness" min="0" max="100" value="10" step="1">
             </div>
           </div>
+          <div class="sj-slider-row">
+            <div class="sj-slider-meta">
+              <span class="sj-cat-name">Transport</span>
+              <div class="sj-cat-vals">
+                <span class="sj-cat-amt" id="lp-amt-transport">$10</span>
+                <span class="sj-cat-pct" id="lp-pct-transport">10%</span>
+              </div>
+            </div>
+            <div class="sj-track">
+              <div class="sj-fill" id="lp-fill-transport" style="width:10%"></div>
+              <div class="sj-thumb" id="lp-thumb-transport" style="left:10%"></div>
+              <input type="range" class="sj-input" id="lp-sl-transport" min="0" max="100" value="10" step="1">
+            </div>
+          </div>
+          <div class="sj-slider-row">
+            <div class="sj-slider-meta">
+              <span class="sj-cat-name">Stays</span>
+              <div class="sj-cat-vals">
+                <span class="sj-cat-amt" id="lp-amt-stays">$10</span>
+                <span class="sj-cat-pct" id="lp-pct-stays">10%</span>
+              </div>
+            </div>
+            <div class="sj-track">
+              <div class="sj-fill" id="lp-fill-stays" style="width:10%"></div>
+              <div class="sj-thumb" id="lp-thumb-stays" style="left:10%"></div>
+              <input type="range" class="sj-input" id="lp-sl-stays" min="0" max="100" value="10" step="1">
+            </div>
+          </div>
           <div class="sj-divider"></div>
           <div class="sj-total-row">
             <span class="sj-total-label">Total allocated</span>
-            <span class="sj-remaining good" id="lp-remaining">$1,500 / $1,500</span>
+            <span class="sj-remaining good" id="lp-remaining">$100 / $100</span>
           </div>
           <button class="sj-cta" onclick="window.location.href='plan.html'">Optimize my plan →</button>
         </div>
@@ -1154,7 +1207,7 @@
   <ol class="strip-steps" data-reveal>
     <li><span>01</span> Set your budget</li>
     <li><span>02</span> Slide what matters</li>
-    <li><span>03</span> See your plan</li>
+    <li><span>03</span> Choose what you want</li>
   </ol>
 </section>
 
@@ -1163,29 +1216,30 @@
   <div class="uc-inner">
     <p class="section-label">Use cases</p>
     <h2>Planned or spontaneous.</h2>
-    <p class="uc-sub">A week abroad or dinner down the street.</p>
+    <p class="uc-sub">From a coffee to a weekend away. Tap one to try it.</p>
     <div class="uc-grid">
-      <div class="uc-card uc-travel" data-reveal>
-        <div class="uc-text"><p class="uc-kicker">Travel</p><h3>Plan the perfect getaway.</h3><p>A weekend in New York or a week abroad. Set your budget and go.</p></div>
-      </div>
-      <div class="uc-card uc-date" data-reveal>
-        <div class="uc-text"><p class="uc-kicker">Date nights</p><h3>Make every dollar count.</h3><p>Dinner, drinks, and a plan, without the dozen tabs.</p></div>
-      </div>
-      <div class="uc-card uc-night" data-reveal>
-        <div class="uc-text"><p class="uc-kicker">Nights out</p><h3>Find where to go tonight.</h3><p>Great places that fit what you want to spend.</p></div>
-      </div>
-      <div class="uc-card uc-local" data-reveal>
-        <div class="uc-text"><p class="uc-kicker">Everyday finds</p><h3>Spend on what matters.</h3><p>Your next favorite coffee shop is closer than you think.</p></div>
-      </div>
+      <a href="#demo" class="uc-card uc-local" data-reveal data-scn='{"b":15,"p":1,"v":{"dining":70,"nightlife":10,"wellness":10,"transport":10},"w":"Right now"}'>
+        <div class="uc-text"><p class="uc-kicker">$15 &middot; Just me</p><h3>Coffee or a quick bite.</h3><p>Find the best spot close by.</p></div>
+      </a>
+      <a href="#demo" class="uc-card uc-date" data-reveal data-scn='{"b":80,"p":2,"v":{"dining":60,"nightlife":15,"experiences":10,"transport":15},"w":"Tonight"}'>
+        <div class="uc-text"><p class="uc-kicker">$80 &middot; 2 people</p><h3>Dinner tonight.</h3><p>The best-rated places that fit your budget.</p></div>
+      </a>
+      <a href="#demo" class="uc-card uc-night" data-reveal data-scn='{"b":200,"p":4,"v":{"dining":35,"nightlife":35,"experiences":15,"transport":15},"w":"Tonight"}'>
+        <div class="uc-text"><p class="uc-kicker">$200 &middot; 4 people</p><h3>A night out with friends.</h3><p>Dinner, drinks, and wherever the night takes you.</p></div>
+      </a>
+      <a href="#demo" class="uc-card uc-travel" data-reveal data-scn='{"b":1500,"p":2,"v":{"dining":25,"nightlife":10,"experiences":20,"wellness":10,"transport":10,"stays":25},"w":"This weekend"}'>
+        <div class="uc-text"><p class="uc-kicker">$1,500 &middot; 2 people</p><h3>A weekend away.</h3><p>Dining, stays, and getting around.</p></div>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- PROOF STRIP -->
 <section class="proof">
+  <p class="dict" aria-label="Definition of sojourn"><span class="dict-w">so·journ</span> <span class="dict-p">/ˈsōˌjərn/</span> <span class="dict-t">noun</span> <span class="dict-d">a temporary stay or visit, usually somewhere away from home.</span></p>
   <p class="section-label" style="margin-bottom: 2rem;">Why Sojourn</p>
   <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; color: var(--ink); max-width: 28ch; margin: 0 auto 0.75rem; line-height: 1.35;">It's not about spending less. It's about experiencing more.</p>
-  <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 300; color: var(--ink-mid); max-width: 38ch; margin: 0 auto 3.5rem; line-height: 1.4; font-style: italic;">A weekend away. A spontaneous night out. A long-awaited vacation. Whatever you're planning, Sojourn helps you decide where your money goes.</p>
+  <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 300; color: var(--ink-mid); max-width: 38ch; margin: 0 auto 3.5rem; line-height: 1.4; font-style: italic;">Dinner tonight. A weekend away. A long-awaited vacation. Whatever the moment, Sojourn gives you the best personalized options to make your dollar go the furthest.</p>
 
   <div class="diff-grid">
     <div class="diff-card" data-reveal>
@@ -1211,7 +1265,7 @@
   <div class="story-inner" data-reveal>
     <p class="section-label">Why I built this</p>
     <h2>Discover the world around you.</h2>
-    <p>I fly 40+ times a year, and no matter where I land, I run into the same problem: figuring out where to go, what to do, and where to find the places actually worth experiencing.</p>
+    <p>I fly 40+ times a year, and no matter where I land, I run into the same problem: figuring out where to go, what to do, and where to find the places actually worth spending money.</p>
     <p>In Chicago, I have my spots. The restaurants I love, the places I go, the hidden gems I've found over the years. But everywhere else, I'm starting from scratch. And even at home, finding the right place for the right occasion can mean a dozen tabs, endless scrolling, and a lot of second-guessing.</p>
     <p>That's why I built Sojourn.</p>
     <p>Sojourn is an everyday discovery app that helps you find the best places and experiences, wherever you are and whatever you're looking for. Tell it your budget, what matters to you, and what kind of experience you want. Sojourn brings everything together, finding the best places to eat, stay, shop, explore, and experience life, balancing all the things you care about.</p>
@@ -1331,9 +1385,9 @@
   }
 
   // Proportional rebalancing algorithm
-  const LP_BUDGET = 1500;
-  const lpCats = ['dining','stays','transport','experiences','nightlife','wellness'];
-  let lpVals = { dining: 25, stays: 20, transport: 15, experiences: 15, nightlife: 15, wellness: 10 };
+  let LP_BUDGET = 100;
+  const lpCats = ['dining','nightlife','experiences','wellness','transport','stays'];
+  let lpVals = { dining: 30, stays: 10, transport: 10, experiences: 20, nightlife: 20, wellness: 10 };
   let lpPrev = { ...lpVals };
 
   let lpLast = null;
@@ -1350,15 +1404,21 @@
       const largest = pool.reduce((a, b) => shown[b] > shown[a] ? b : a);
       shown[largest] += diff;
     }
+    // Dollar amounts: floor each, then hand leftover dollars to the biggest remainders so they sum exactly.
+    const amts = {}; let amtSum = 0; const rem = [];
+    lpCats.forEach(c => { const raw = LP_BUDGET * shown[c] / 100; amts[c] = Math.floor(raw); amtSum += amts[c]; rem.push([raw - amts[c], c]); });
+    rem.sort((a, b) => b[0] - a[0]);
+    for (let i = 0; i < LP_BUDGET - amtSum; i++) amts[rem[i % rem.length][1]] += 1;
     lpCats.forEach(c => {
       const v = shown[c];
-      const amt = Math.round(LP_BUDGET * v / 100);
+      const amt = amts[c];
       document.getElementById('lp-fill-' + c).style.width = v + '%';
       document.getElementById('lp-thumb-' + c).style.left = v + '%';
       document.getElementById('lp-sl-' + c).value = v;
       document.getElementById('lp-amt-' + c).textContent = '$' + amt.toLocaleString();
       document.getElementById('lp-pct-' + c).textContent = v + '%';
     });
+    document.getElementById('lp-budget-num').textContent = '$' + LP_BUDGET.toLocaleString();
     document.getElementById('lp-remaining').textContent = '$' + LP_BUDGET.toLocaleString() + ' / $' + LP_BUDGET.toLocaleString();
     document.getElementById('lp-remaining').className = 'sj-remaining good';
   }
@@ -1393,6 +1453,35 @@
 
   lpCats.forEach(c => {
     document.getElementById('lp-sl-' + c).addEventListener('input', () => lpRebalance(c));
+  });
+  // Party size: split the same budget per person
+  let lpPeople = 1;
+  function lpPartyRender() {
+    document.getElementById('lp-ppl-n').textContent = lpPeople === 1 ? 'Just me' : lpPeople + ' people';
+    const rem = document.getElementById('lp-remaining');
+    const base = '$' + LP_BUDGET.toLocaleString() + ' / $' + LP_BUDGET.toLocaleString();
+    rem.textContent = lpPeople === 1 ? base : base + ' \u00b7 $' + Math.round(LP_BUDGET / lpPeople).toLocaleString() + ' each';
+  }
+  const _lpRender = lpRender;
+  lpRender = function () { _lpRender(); lpPartyRender(); };
+  document.getElementById('lp-ppl-minus').addEventListener('click', () => { lpPeople = Math.max(1, lpPeople - 1); lpRender(); });
+  document.getElementById('lp-ppl-plus').addEventListener('click', () => { lpPeople = Math.min(12, lpPeople + 1); lpRender(); });
+  // Use-case cards load a scenario into the demo
+  function lpScenario(budget, people, vals, when) {
+    LP_BUDGET = budget; lpPeople = people; lpLast = null;
+    lpCats.forEach(c => { lpVals[c] = vals[c] || 0; });
+    lpPrev = { ...lpVals };
+    document.getElementById('lp-when').textContent = when;
+    lpRender();
+  }
+  document.querySelectorAll('[data-scn]').forEach(card => {
+    card.setAttribute('aria-label', card.querySelector('.uc-kicker').textContent + ': ' + card.querySelector('h3').textContent + ' Loads this into the demo.');
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      const d = JSON.parse(card.getAttribute('data-scn'));
+      lpScenario(d.b, d.p, d.v, d.w);
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   });
   lpRender();
 
