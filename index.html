@@ -1136,7 +1136,7 @@
             <span class="sj-party-lbl">Who's coming</span>
             <div class="sj-step">
               <button type="button" id="lp-ppl-minus" aria-label="Fewer people">&minus;</button>
-              <span id="lp-ppl-n">Just me</span>
+              <span id="lp-ppl-n">Me</span>
               <button type="button" id="lp-ppl-plus" aria-label="More people">+</button>
             </div>
           </div>
@@ -1256,7 +1256,7 @@
     <p class="uc-sub">From a coffee to a weekend away.</p>
     <div class="uc-grid">
       <div class="uc-card uc-local" data-reveal>
-        <div class="uc-text"><p class="uc-kicker">$15 &middot; Just me</p><h3>Coffee or a quick bite.</h3><p>Find the best spot close by.</p></div>
+        <div class="uc-text"><p class="uc-kicker">$15 &middot; Me</p><h3>Coffee or a quick bite.</h3><p>Find the best spot close by.</p></div>
       </div>
       <div class="uc-card uc-date" data-reveal>
         <div class="uc-text"><p class="uc-kicker">$80 &middot; 2 people</p><h3>Dinner tonight.</h3><p>The best-rated places that fit your budget.</p></div>
@@ -1496,7 +1496,7 @@
   // Party size: split the same budget per person
   let lpPeople = 1;
   function lpPartyRender() {
-    document.getElementById('lp-ppl-n').textContent = lpPeople === 1 ? 'Just me' : lpPeople + ' people';
+    document.getElementById('lp-ppl-n').textContent = lpPeople === 1 ? 'Me' : lpPeople + ' people';
     const rem = document.getElementById('lp-remaining');
     const base = '$' + LP_BUDGET.toLocaleString() + ' / $' + LP_BUDGET.toLocaleString();
     rem.textContent = lpPeople === 1 ? base : base + ' \u00b7 $' + Math.round(LP_BUDGET / lpPeople).toLocaleString() + ' each';
