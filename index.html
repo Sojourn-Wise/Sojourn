@@ -1360,31 +1360,38 @@
 
   document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
 
-  // Klaviyo integration
-  const KLAVIYO_COMPANY_ID = 'Xnw8qN';
+  // Waitlist signup goes to KickoffLabs, which gives a waitlist # and a personal
+  // share link, then syncs the person to the Klaviyo "Sojourn Waitlist" list.
+  // This is the same public signup endpoint sojourn.kickoffpages.com uses (no key needed).
+  const KOL_CAMPAIGN_ID = '196808';
 
-  // Returns true only if Klaviyo accepted the signup (it answers 202 on success).
-  async function subscribeToKlaviyo(email) {
+  // Returns the KickoffLabs lead (with rank and social_url), or null if it failed.
+  async function joinWaitlist(email) {
     try {
-      const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_COMPANY_ID, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'revision': '2024-10-15' },
-        body: JSON.stringify({
-          data: {
-            type: 'subscription',
-            attributes: {
-              custom_source: 'sojournwise.com waitlist',
-              profile: { data: { type: 'profile', attributes: { email: email } } }
-            },
-            relationships: { list: { data: { type: 'list', id: 'ShJK5T' } } }
-          }
-        })
+      const fd = new FormData();
+      fd.append('list_id', KOL_CAMPAIGN_ID);
+      fd.append('email', email);
+      fd.append('__url', window.location.href);
+      fd.append('__user_agent', navigator.userAgent);
+      const res = await fetch('https://leads.kickofflabs.com/lead/' + KOL_CAMPAIGN_ID, {
+        method: 'POST', body: fd, credentials: 'omit'
       });
-      return res.ok;
+      const lead = await res.json().catch(() => null);
+      return (res.ok && lead && (lead.social_id || lead.id)) ? lead : null;
     } catch (e) {
-      console.log('Klaviyo error:', e);
-      return false;
+      console.log('Waitlist signup error:', e);
+      return null;
     }
+  }
+
+  function showJoined(msgId, lead) {
+    const span = document.querySelector('#' + msgId + ' span');
+    if (span && lead && lead.rank) {
+      const link = lead.social_url || 'https://sojourn.kickoffpages.com';
+      span.innerHTML = "You're #" + Number(lead.rank) + " on the waitlist! Check your inbox for your personal share link, or " +
+        '<a href="' + encodeURI(link) + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">share it now</a> to move up.';
+    }
+    document.getElementById(msgId).classList.add('visible');
   }
 
   function waitlistFailed(inputId) {
@@ -1404,9 +1411,10 @@
       setTimeout(() => document.getElementById('email-input').style.borderColor = '', 1500);
       return;
     }
-    if (!(await subscribeToKlaviyo(email))) { waitlistFailed('email-input'); return; }
+    const lead = await joinWaitlist(email);
+    if (!lead) { waitlistFailed('email-input'); return; }
     document.getElementById('waitlist-form').style.display = 'none';
-    document.getElementById('success-msg').classList.add('visible');
+    showJoined('success-msg', lead);
     document.querySelector('.hero-fine').style.display = 'none';
   }
 
@@ -1418,9 +1426,10 @@
       setTimeout(() => document.getElementById('email-input-2').style.borderColor = '', 1500);
       return;
     }
-    if (!(await subscribeToKlaviyo(email))) { waitlistFailed('email-input-2'); return; }
+    const lead = await joinWaitlist(email);
+    if (!lead) { waitlistFailed('email-input-2'); return; }
     document.getElementById('waitlist-form-2').style.display = 'none';
-    document.getElementById('success-msg-2').classList.add('visible');
+    showJoined('success-msg-2', lead);
   }
 
   // Proportional rebalancing algorithm
