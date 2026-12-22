@@ -949,7 +949,8 @@
   .dm-live { display: inline-flex; align-items: center; gap: 6px; color: #3560AE; font-size: 13px; font-weight: 700; }
   .dm-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4272C4; animation: pulse 2s ease-in-out infinite; }
   .dm-picks ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 32px; gap: 6px; min-height: 70px; }
-  .dm-picks li { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 10px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; box-shadow: inset 0 0 0 1px var(--rule); animation: dmIn .35s var(--ease); }
+  .dm-picks li { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 10px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; box-shadow: inset 0 0 0 1px var(--rule); }
+  .dm-picks li.new { animation: dmIn .35s var(--ease); }
   .dm-picks li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
   .dm-more { display: block; width: 100%; min-height: 40px; margin-top: 4px; border: none; background: transparent; color: #3560AE; font-size: 14px; font-weight: 700; }
   .dm-more:hover { text-decoration: underline; }
@@ -984,7 +985,7 @@
     .hardpart { padding: 4rem 1.5rem; }
   }
   @media (max-width: 640px) { .diff-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .dm-picks li, .dm-live::before { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .dm-picks li.new, .dm-live::before { animation: none; } }
 </style>
 </head>
 <body>
@@ -1004,7 +1005,7 @@
       <span class="hero-eyebrow">Every Dollar Deserves a Good Story</span>
       <h1>Know where to go. <em>On any budget.</em></h1>
       <p class="hero-sub">
-        <strong>We do the legwork. You choose and go.</strong> Set your budget and slide what matters to you. Sojourn™ reviews the options in real time and gives you the highest-rated, best fit for your dollar.
+        <strong>We do the legwork. You choose and go.</strong> Set your budget and slide what matters to you. Sojourn™ reviews the options in real time and gives you the highest&#8209;rated, best fit for your dollar.
       </p>
       <div class="waitlist-form" id="waitlist-form">
         <input type="email" id="email-input" aria-label="Email address" required placeholder="Your email address" autocomplete="email">
@@ -1315,7 +1316,8 @@
     const list = dm$('picks'), had = new Map([...list.children].map(li => [li.textContent, li]));
     list.replaceChildren(...show.map(o => {
       let li = had.get(o.name);
-      if (!li) { li = document.createElement('li'); li.textContent = o.name; li.style.setProperty('--c', o.color); }
+      if (!li) { li = document.createElement('li'); li.textContent = o.name; li.style.setProperty('--c', o.color); li.className = 'new'; }
+      else li.className = '';
       return li;
     }));
     const more = dm$('more'), extra = fits.length - DM_SHORT;
