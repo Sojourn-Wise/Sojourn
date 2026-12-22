@@ -955,7 +955,7 @@
   .dm-more { display: block; width: 100%; min-height: 40px; margin-top: 4px; border: none; background: transparent; color: #3560AE; font-size: 14px; font-weight: 700; }
   .dm-more:hover { text-decoration: underline; }
   @keyframes dmIn { from { opacity: 0; transform: translateY(10px); } }
-  @media (max-width: 359px) { .dm-picks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 108px; } .dm-num { font-size: 30px; } .dm-step span { min-width: 58px; } }
+  @media (max-width: 359px) { .dm-picks ul { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 108px; } .dm-num { font-size: 30px; } .dm-step span { min-width: 58px; } #dm-each { display: none; } }
   @media (min-width: 901px) { .hero-inner { align-items: start; } .hero-text { padding-top: 3.5rem; } }
   .dm-note { text-align: center; font-size: 13px; color: var(--ink-light); margin-top: 14px; }
 
@@ -1023,15 +1023,15 @@
           <div class="dm-top">
             <div>
               <label class="dm-lbl" for="dm-budget">Your budget</label>
-              <div class="dm-num" id="dm-num">$80</div>
+              <div class="dm-num" id="dm-num">$200</div>
             </div>
             <div class="dm-step">
               <button type="button" id="dm-minus" aria-label="Fewer people">&minus;</button>
-              <span id="dm-ppl">2 people</span>
+              <span id="dm-ppl">Just me</span>
               <button type="button" id="dm-plus" aria-label="More people">+</button>
             </div>
           </div>
-          <input type="range" class="dm-range" id="dm-budget" min="20" max="2000" step="20" value="1000">
+          <input type="range" class="dm-range" id="dm-budget" min="20" max="2000" step="20" value="200">
           <p class="dm-head"><b>Adjust your preferences</b><span id="dm-each"></span></p>
           <div id="dm-rows"></div>
           <div class="dm-picks">
@@ -1263,7 +1263,7 @@
     { name: 'Stays', color: '#3E5C80', ink: '#2B4668', pct: 10, kinds: [['Hotel', 90],['Loft', 75],['Guesthouse', 60],['Studio', 45]] }
   ];
   const dm$ = id => document.getElementById('dm-' + id);
-  const dm = { budget: 1000, people: 2, open: false };
+  const dm = { budget: 200, people: 1, open: false };
   const DM_SHORT = 6, DM_MAX = 9;
   const dmMoney = n => '$' + n.toLocaleString();
 
@@ -1331,7 +1331,7 @@
   dm$('plus').addEventListener('click', () => { dm.people = Math.min(6, dm.people + 1); dmRender(); });
   dmRender();
 
-  // Plays once when the demo comes into view: budget moves, then Social, then Dining. Any touch hands over control.
+  // Plays once when the demo comes into view: the budget climbs from $200 to $1,500 as preferences move, then settles on $500. Any touch hands over control.
   (() => {
     const box = document.getElementById('demo');
     let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1340,15 +1340,21 @@
     async function slide(c, to) {
       const step = to > c.pct ? 1 : -1;
       while (!stopped && Math.round(c.pct) !== to) { dmMove(c, Math.round(c.pct) + step); dmRender(); await wait(35); }
-      await wait(1300);
+      await wait(900);
+    }
+    async function budgetTo(to) {
+      const step = to > dm.budget ? 20 : -20;
+      while (!stopped && dm.budget !== to) { dm.budget += step; dmRender(); await wait(40); }
+      await wait(900);
     }
     async function play() {
-      await wait(1500);
-      while (!stopped && dm.budget > 400) { dm.budget -= 20; dmRender(); await wait(60); }
-      await wait(1000);
+      await wait(1300);
+      await budgetTo(800);
       await slide(DM[1], 45);
+      await budgetTo(1500);
       await slide(DM[2], 40);
       await slide(DM[0], 45);
+      await budgetTo(500);
     }
     const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); if (!stopped) play(); } }, { threshold: 0.6 });
     seen.observe(box);
