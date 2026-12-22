@@ -1331,7 +1331,7 @@
   dm$('plus').addEventListener('click', () => { dm.people = Math.min(6, dm.people + 1); dmRender(); });
   dmRender();
 
-  // Plays once when the demo comes into view: the budget climbs from $200 to $1,500 as preferences move, then settles on $500. Any touch hands over control.
+  // Plays once when the demo comes into view: the budget climbs from $200 to $1,500 as preferences move, then settles on $1,000. Any touch hands over control.
   (() => {
     const box = document.getElementById('demo');
     let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1354,7 +1354,7 @@
       await budgetTo(1500);
       await slide(DM[2], 40);
       await slide(DM[0], 45);
-      await budgetTo(500);
+      await budgetTo(1000);
     }
     const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); if (!stopped) play(); } }, { threshold: 0.6 });
     seen.observe(box);
