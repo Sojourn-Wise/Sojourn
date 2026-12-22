@@ -920,7 +920,7 @@
 
   .nav-cta, .waitlist-form button { background:#4272C4 !important; color:#fff !important; }
   .nav-cta:hover, .waitlist-form button:hover { background:#3560AE !important; color:#fff !important; }
-  /* ── LIVE MATCH DEMO ── */
+  /* ── LIVE SLIDER DEMO ── */
   .hero { min-height: calc(100vh - 84px); padding: 7rem 2rem 3.5rem; }
   .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .hero h1 { max-width: none; font-size: clamp(2.6rem, 4.9vw, 3.9rem); line-height: 1.06; margin-bottom: 1.2rem; }
@@ -932,45 +932,40 @@
   .dm button { font-family: inherit; cursor: pointer; }
   .dm button:focus-visible, .dm-range:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
   .dm-top { display: flex; justify-content: space-between; align-items: flex-end; }
+  .dm-cat .dm-range::-webkit-slider-runnable-track { height: 6px; }
+  .dm-cat .dm-range::-moz-range-track { height: 6px; }
+  .dm-cat .dm-range::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -6px; }
+  .dm-cat .dm-range::-moz-range-thumb { width: 18px; height: 18px; }
   .dm-lbl { font-size: 13px; font-weight: 600; color: var(--ink-mid); }
   .dm-num { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
   .dm-step { display: flex; align-items: center; background: var(--bg); border: 1px solid #EDF1F7; border-radius: 100px; padding: 3px; }
   .dm-step button { width: 36px; height: 36px; border: none; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(28,40,80,.12); color: #4272C4; font-size: 18px; font-weight: 800; line-height: 1; }
   .dm-step span { min-width: 70px; text-align: center; font-size: 13px; font-weight: 700; }
   .dm-range { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 6px 0; background: transparent; cursor: pointer; --p: 25%; }
-  .dm-range::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(to right, #4272C4 var(--p), #E4E9F2 var(--p)); }
-  .dm-range::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(to right, #4272C4 var(--p), #E4E9F2 var(--p)); }
-  .dm-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid #4272C4; box-shadow: 0 2px 8px rgba(28,40,80,.25); }
-  .dm-range::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid #4272C4; box-shadow: 0 2px 8px rgba(28,40,80,.25); }
-  .dm-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .dm-chips button { min-height: 36px; border: 1px solid var(--rule); border-radius: 100px; background: #fff; color: var(--ink-mid); font-size: 13px; font-weight: 600; padding: 0 4px; }
-  .dm-chips button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .dm-vibes { margin-top: 10px; gap: 0; background: var(--bg-warm); border-radius: 100px; padding: 3px; }
-  .dm-vibes button { border: none; background: transparent; min-height: 32px; }
-  .dm-vibes button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(28,40,80,.14); }
-  .dm-count { display: flex; justify-content: space-between; margin: 14px 2px 6px; font-size: 13px; color: var(--ink-mid); font-weight: 500; }
+  .dm-range::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(to right, var(--c, #4272C4) var(--p), #E4E9F2 var(--p)); }
+  .dm-range::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(to right, var(--c, #4272C4) var(--p), #E4E9F2 var(--p)); }
+  .dm-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--c, #4272C4); box-shadow: 0 2px 8px rgba(28,40,80,.25); }
+  .dm-range::-moz-range-thumb { box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--c, #4272C4); box-shadow: 0 2px 8px rgba(28,40,80,.25); }
+  .dm-count { display: flex; justify-content: space-between; margin: 8px 0 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-mid); font-weight: 500; }
   .dm-count span:first-child { color: var(--ink); font-weight: 700; }
-  .dm-list { height: 222px; display: grid; grid-auto-rows: 70px; gap: 6px; align-content: start; }
-  .dm-row { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 0 10px; background: var(--bg); text-align: left; }
-  .dm-row.best { background: #E4EDFA; }
-  .dm-row.new { animation: dmIn .4s var(--ease); }
-  @keyframes dmIn { from { opacity: 0; transform: translateY(12px); } }
-  .dm-row > div { flex: 1; min-width: 0; }
-  .dm-row b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
-  .dm-row small { display: block; font-size: 13px; color: var(--ink-mid); line-height: 1.4; }
-  .dm-row i { font-style: normal; font-weight: 700; color: var(--ink); }
-  .dm-go { flex: none; min-width: 56px; min-height: 40px; border: 1.5px solid #4272C4; background: #fff; color: #3560AE; border-radius: 100px; font-size: 14px; font-weight: 700; transition: transform .15s; }
-  .dm-row.best .dm-go { background: #4272C4; color: #fff; }
-  .dm-go:hover { background: #3560AE; color: #fff; }
-  .dm-go.tap { transform: scale(.88); background: #3560AE !important; }
-  .dm-none { background: var(--bg); border-radius: 16px; padding: 20px; text-align: center; font-size: 14px; color: var(--ink-mid); grid-row: span 3; align-content: center; }
-  .dm-none button { margin-top: 12px; min-height: 40px; padding: 0 16px; border: none; border-radius: 100px; background: #4272C4; color: #fff; font-weight: 700; font-size: 14px; }
+  .dm-cat { margin-bottom: 9px; }
+  .dm-cat-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .dm-cat-top b { color: var(--ci); font-variant-numeric: tabular-nums; }
+  .dm-cat .dm-range { display: block; height: 22px; margin: 0; }
+  .dm-cat p { font-size: 13px; line-height: 1.3; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dm-cat p.off { color: var(--ink-light); }
+  .dm-cat p.new { animation: dmIn .35s var(--ease); }
+  @keyframes dmIn { from { opacity: 0; transform: translateY(6px); } }
+  .dm-go { width: 100%; min-height: 46px; margin-top: 6px; border: none; border-radius: 100px; background: #4272C4; color: #fff; font-size: 16px; font-weight: 700; transition: transform .15s; }
+  .dm-go:hover, .dm-go.tap { background: #3560AE; }
+  .dm-go.tap { transform: scale(.95); }
+  .dm-go:disabled { opacity: .45; cursor: default; }
+  .dm-done ul { list-style: none; width: 100%; margin: 18px 0 14px; }
+  .dm-done li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 15px; font-weight: 500; text-align: left; }
   .dm-done { position: absolute; inset: 0; background: #4272C4; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; animation: dmIn .4s var(--ease); }
   .dm-done[hidden] { display: none; }
-  .dm-check { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin-bottom: 18px; }
-  .dm-check::after { content: ''; width: 26px; height: 14px; border-left: 4px solid #4272C4; border-bottom: 4px solid #4272C4; transform: rotate(-45deg) translate(2px, -3px); }
   .dm-done-t { font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.2; }
-  .dm-done-d { font-size: 16px; line-height: 1.5; margin: 8px 0 24px; }
+  .dm-done-d { font-size: 16px; line-height: 1.5; margin: 0 0 22px; }
   .dm-back { min-height: 44px; padding: 0 22px; border-radius: 100px; border: 1.5px solid #fff; background: transparent; color: #fff; font-size: 14px; font-weight: 700; }
   .dm-note { text-align: center; font-size: 13px; color: var(--ink-light); margin-top: 14px; }
 
@@ -991,7 +986,7 @@
     .hardpart { padding: 4rem 1.5rem; }
   }
   @media (max-width: 640px) { .diff-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .dm-row.new, .dm-done { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .dm-cat p.new, .dm-done { animation: none; } }
 </style>
 </head>
 <body>
@@ -1037,19 +1032,18 @@
               <button type="button" id="dm-plus" aria-label="More people">+</button>
             </div>
           </div>
-          <input type="range" class="dm-range" id="dm-budget" min="5" max="300" step="5" value="80">
-          <div class="dm-chips" id="dm-cats" role="group" aria-label="What are you in the mood for?"></div>
-          <div class="dm-chips dm-vibes" id="dm-vibes" role="group" aria-label="Vibe"></div>
-          <div class="dm-count"><span id="dm-count"></span><span>Highest rated first</span></div>
-          <div class="dm-list" id="dm-list"></div>
+          <input type="range" class="dm-range" id="dm-budget" min="20" max="500" step="10" value="200">
+          <p class="dm-count"><span>Slide what matters</span><span>Best match for each</span></p>
+          <div id="dm-rows"></div>
+          <button type="button" class="dm-go" id="dm-go">Go</button>
           <div class="dm-done" id="dm-done" hidden>
-            <div class="dm-check" aria-hidden="true"></div>
             <p class="dm-done-t">You're going.</p>
+            <ul id="dm-done-l"></ul>
             <p class="dm-done-d" id="dm-done-d"></p>
             <button type="button" class="dm-back" id="dm-back">Change my mind</button>
           </div>
         </div>
-        <p class="dm-note">Try it: move the budget. Sample places shown.</p>
+        <p class="dm-note">Try it: move any slider. Sample places shown.</p>
       </div>
     </div>
   </div>
@@ -1059,7 +1053,7 @@
 <section class="how how-strip" id="how">
   <ol class="strip-steps" data-reveal>
     <li><span>01</span> Set your budget</li>
-    <li><span>02</span> Watch your best matches update</li>
+    <li><span>02</span> Slide what matters</li>
     <li><span>03</span> Go</li>
   </ol>
 </section>
@@ -1107,7 +1101,7 @@
     <div class="diff-card" data-reveal>
       <p class="diff-num">02</p>
       <h3>Live, as you change your mind</h3>
-      <p>Change your budget, your group or your mood, and your best matches update right away.</p>
+      <p>Change your budget, your group or what matters most, and your best matches update right away.</p>
     </div>
     <div class="diff-card" data-reveal>
       <p class="diff-num">03</p>
@@ -1257,90 +1251,109 @@
     showJoined('success-msg-2', lead);
   }
 
-  // ── Live match demo. All places, prices and ratings here are made-up samples. ──
-  // p = price per person (for stays: per room, two to a room), r = rating, v = vibe
-  const DM = {
-    Coffee: [['Corner Espresso Bar',4.9,7,'Lively'],['Quiet Reading Café',4.8,6,'Quiet'],['Bakery & Pour-Over',4.8,11,'Quiet'],['Matcha Counter',4.7,8,'Lively'],['Neighborhood Roaster',4.6,4,'Lively']],
-    Dinner: [['Chef\'s Counter',4.9,95,'Quiet'],['Candlelit Italian',4.9,38,'Quiet'],['Wood-Fired Grill',4.8,34,'Lively'],['Corner Sushi Bar',4.8,24,'Quiet'],['Handmade Pasta',4.7,22,'Lively'],['Neighborhood Tacos',4.7,14,'Lively'],['Ramen House',4.6,16,'Quiet']],
-    Social: [['Rooftop Lounge',4.9,45,'Lively'],['Hidden Cocktail Bar',4.8,28,'Quiet'],['Live Jazz Room',4.8,22,'Lively'],['Natural Wine Bar',4.7,18,'Quiet'],['Arcade & Drafts',4.6,12,'Lively']],
-    Experiences: [['Pottery Night',4.9,48,'Quiet'],['Comedy Club',4.8,30,'Lively'],['Cooking Class',4.8,65,'Lively'],['Art Museum',4.7,20,'Quiet'],['Indie Movie House',4.7,12,'Quiet']],
-    Wellness: [['Bathhouse & Sauna',4.9,60,'Quiet'],['Sunrise Yoga',4.8,20,'Quiet'],['Boxing Class',4.8,28,'Lively'],['Sound Bath',4.7,25,'Quiet'],['Dance Cardio',4.6,15,'Lively']],
-    Stays: [['Boutique Hotel',4.9,240,'Quiet'],['Design Loft',4.8,185,'Lively'],['Garden Guesthouse',4.8,140,'Quiet'],['Downtown Studio',4.6,95,'Lively']]
-  };
+  // ── Live slider demo. All places, prices and ratings here are made-up samples. ──
+  // places: [name, rating, price per person] (for stays: per room, two to a room)
+  const DM = [
+    { name: 'Dining', color: '#E59A86', ink: '#A94B36', pct: 40, places: [['Chef\'s Counter',4.9,95],['Candlelit Italian',4.9,38],['Wood-Fired Grill',4.8,32],['Corner Sushi Bar',4.8,24],['Handmade Pasta',4.7,19],['Neighborhood Tacos',4.7,13],['Corner Café',4.6,6],['Bakery Window',4.5,3]] },
+    { name: 'Social', color: '#E6BC73', ink: '#805A1A', pct: 20, places: [['Rooftop Lounge',4.9,45],['Hidden Cocktail Bar',4.8,28],['Live Jazz Room',4.8,18],['Natural Wine Bar',4.7,13],['Arcade & Drafts',4.6,9],['Open Mic Night',4.5,4]] },
+    { name: 'Experiences', color: '#A49BE0', ink: '#6458B8', pct: 20, places: [['Pottery Night',4.9,48],['Comedy Club',4.8,30],['Art Museum',4.8,20],['Indie Movie House',4.7,12],['Botanic Garden',4.6,7],['Gallery Walk',4.6,3]] },
+    { name: 'Wellness', color: '#79C6A5', ink: '#2A7359', pct: 10, places: [['Bathhouse & Sauna',4.9,60],['Boxing Class',4.8,28],['Sunrise Yoga',4.8,18],['Sound Bath',4.7,10],['Community Stretch',4.6,5]] },
+    { name: 'Transport', color: '#6DB8C2', ink: '#24717D', pct: 10, places: [['Private Car',4.9,40],['Rideshare Both Ways',4.8,18],['Rideshare One Way',4.7,9],['Bike Share',4.6,5],['Train Ride',4.5,3]] },
+    { name: 'Stays', color: '#3E5C80', ink: '#2B4668', pct: 0, places: [['Boutique Hotel',4.9,240],['Design Loft',4.8,185],['Garden Guesthouse',4.8,140],['Downtown Studio',4.6,95]] }
+  ];
   const dm$ = id => document.getElementById('dm-' + id);
-  const dm = { budget: 80, people: 2, cat: 'Dinner', vibe: 'Any vibe' };
-  let dmShown = [];
-  const dmCost = place => place[2] * (dm.cat === 'Stays' ? Math.ceil(dm.people / 2) : dm.people);
+  const dm = { budget: 200, people: 2 };
+  const dmMoney = n => '$' + n.toLocaleString();
 
-  function dmChips(id, options, key) {
-    options.forEach(name => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = name;
-      b.addEventListener('click', () => { dm[key] = name; dmRender(); });
-      dm$(id).append(b);
-    });
+  DM.forEach((c, i) => {
+    const row = document.createElement('div');
+    row.className = 'dm-cat';
+    row.style.cssText = '--c:' + c.color + ';--ci:' + c.ink;
+    row.innerHTML = '<div class="dm-cat-top"><label for="dm-s' + i + '">' + c.name + '</label><b></b></div>' +
+      '<input type="range" class="dm-range" id="dm-s' + i + '" min="0" max="100" step="1"><p></p>';
+    dm$('rows').append(row);
+    c.input = row.querySelector('input'); c.amt = row.querySelector('b'); c.line = row.querySelector('p');
+    c.input.addEventListener('input', () => { dmMove(c, +c.input.value); dmRender(); });
+  });
+
+  // Moving one slider rebalances the others in proportion, so the shares always total 100.
+  function dmMove(moved, value) {
+    const others = DM.filter(c => c !== moved);
+    const total = others.reduce((s, c) => s + c.pct, 0);
+    others.forEach(c => { c.pct = total > 0.01 ? c.pct * (100 - value) / total : (100 - value) / others.length; });
+    moved.pct = value;
   }
-  dmChips('cats', Object.keys(DM), 'cat');
-  dmChips('vibes', ['Any vibe', 'Quiet', 'Lively'], 'vibe');
-
+  // Whole dollars that add up to exactly the budget.
+  function dmSplit() {
+    const raw = DM.map(c => dm.budget * c.pct / 100);
+    const out = raw.map(v => Math.floor(v + 1e-6));
+    let left = dm.budget - out.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
+    return out;
+  }
   function dmRender() {
-    const vibe = DM[dm.cat].filter(x => dm.vibe === 'Any vibe' || x[3] === dm.vibe);
-    const fits = vibe.filter(x => dmCost(x) <= dm.budget).sort((a, b) => b[1] - a[1] || dmCost(b) - dmCost(a));
-    const max = +dm$('budget').max, min = +dm$('budget').min;
-    dm$('num').textContent = '$' + dm.budget;
-    dm$('budget').value = dm.budget;
-    dm$('budget').style.setProperty('--p', (dm.budget - min) / (max - min) * 100 + '%');
-    dm$('budget').setAttribute('aria-valuetext', '$' + dm.budget);
+    const amounts = dmSplit();
+    const b = dm$('budget');
+    b.value = dm.budget;
+    b.style.setProperty('--p', (dm.budget - b.min) / (b.max - b.min) * 100 + '%');
+    b.setAttribute('aria-valuetext', dmMoney(dm.budget));
+    dm$('num').textContent = dmMoney(dm.budget);
     dm$('ppl').textContent = dm.people === 1 ? 'Just me' : dm.people + ' people';
-    [['cats', dm.cat], ['vibes', dm.vibe]].forEach(([id, on]) =>
-      dm$(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === on)));
-    dm$('count').textContent = fits.length + (fits.length === 1 ? ' place fits $' : ' places fit $') + dm.budget;
-
-    const top = fits.slice(0, 3);
-    const list = dm$('list');
-    if (!top.length) {
-      const need = Math.ceil(Math.min(...vibe.map(dmCost)) / 5) * 5;
-      list.innerHTML = '<div class="dm-none">Your closest match starts at $' + need + '.<br>' +
-        (need <= max ? '<button type="button">See it for $' + need + '</button>' : 'Try fewer people or another vibe.') + '</div>';
-      const b = list.querySelector('button');
-      if (b) b.addEventListener('click', () => { dm.budget = need; dmRender(); });
-    } else {
-      list.innerHTML = top.map((x, i) =>
-        '<div class="dm-row' + (i ? '' : ' best') + (dmShown.includes(x[0]) ? '' : ' new') + '"><div><b>' + x[0].replace('&', '&amp;') +
-        '</b><small><i>★ ' + x[1] + '</i> · $' + dmCost(x) + (dm.people > 1 ? ' for ' + dm.people : '') + ' · ' + x[3] +
-        '</small></div><button type="button" class="dm-go" aria-label="Go to ' + x[0].replace('&', 'and') + '">Go</button></div>').join('');
-      list.querySelectorAll('.dm-go').forEach((b, i) => b.addEventListener('click', () => dmGo(top[i], true)));
-    }
-    dmShown = top.map(x => x[0]);
+    DM.forEach((c, i) => {
+      const units = c.name === 'Stays' ? Math.ceil(dm.people / 2) : dm.people;
+      c.amount = amounts[i];
+      c.input.value = c.pct;
+      c.input.style.setProperty('--p', c.pct + '%');
+      c.input.setAttribute('aria-valuetext', dmMoney(c.amount));
+      c.amt.textContent = dmMoney(c.amount);
+      // places are listed highest rated first, so the first one that fits is the best match
+      const hit = c.places.find(p => p[2] * units <= c.amount);
+      c.pick = hit && c.amount ? { name: hit[0], rating: hit[1], cost: hit[2] * units } : null;
+      const text = c.pick ? '★ ' + c.pick.rating + '  ' + c.pick.name + ', ' + dmMoney(c.pick.cost)
+        : c.amount ? 'Matches start at ' + dmMoney(c.places[c.places.length - 1][2] * units) : 'Not this time';
+      if (c.line.textContent !== text) {
+        c.line.textContent = text;
+        c.line.classList.toggle('off', !c.pick);
+        c.line.classList.remove('new'); void c.line.offsetWidth; c.line.classList.add('new');
+      }
+    });
+    dm$('go').disabled = !DM.some(c => c.pick);
   }
-  function dmGo(place, focus) {
-    const left = dm.budget - dmCost(place);
-    dm$('done-d').textContent = place[0] + ', ★ ' + place[1] + '. $' + dmCost(place) + (left ? ', with $' + left + ' to spare.' : ', right on budget.');
+  function dmGo() {
+    const picks = DM.filter(c => c.pick);
+    const spent = picks.reduce((s, c) => s + c.pick.cost, 0);
+    dm$('done-l').replaceChildren(...picks.map(c => {
+      const li = document.createElement('li'), n = document.createElement('span'), p = document.createElement('b');
+      n.textContent = c.pick.name; p.textContent = dmMoney(c.pick.cost); li.append(n, p); return li;
+    }));
+    dm$('done-d').textContent = dmMoney(spent) + (dm.people > 1 ? ' for ' + dm.people : '') + (dm.budget > spent ? ', with ' + dmMoney(dm.budget - spent) + ' to spare.' : ', right on budget.');
     dm$('done').hidden = false;
-    if (focus) dm$('back').focus({ preventScroll: true });
   }
-  dm$('back').addEventListener('click', () => { dm$('done').hidden = true; dm$('budget').focus({ preventScroll: true }); });
+  dm$('go').addEventListener('click', () => { dmGo(); dm$('back').focus({ preventScroll: true }); });
+  dm$('back').addEventListener('click', () => { dm$('done').hidden = true; dm$('go').focus({ preventScroll: true }); });
   dm$('budget').addEventListener('input', e => { dm.budget = +e.target.value; dmRender(); });
   dm$('minus').addEventListener('click', () => { dm.people = Math.max(1, dm.people - 1); dmRender(); });
   dm$('plus').addEventListener('click', () => { dm.people = Math.min(6, dm.people + 1); dmRender(); });
   dmRender();
 
-  // Plays once when the demo comes into view: $80 drops to $50, the list changes, Go. Any touch hands over control.
+  // Plays once when the demo comes into view: the budget drops, Dining slides up, Go. Any touch hands over control.
   (() => {
     const box = document.getElementById('demo');
     let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stop = () => { stopped = true; box.querySelectorAll('.tap').forEach(b => b.classList.remove('tap')); };
+    const stop = () => { stopped = true; dm$('go').classList.remove('tap'); };
     ['pointerdown', 'keydown', 'focusin'].forEach(t => box.addEventListener(t, stop, { once: true }));
     const wait = ms => new Promise(r => setTimeout(r, ms));
     async function play() {
-      await wait(2200);
-      while (!stopped && dm.budget > 50) { dm.budget -= 5; dmRender(); await wait(170); }
-      await wait(2200); if (stopped) return;
-      const go = box.querySelector('.dm-go'); go.classList.add('tap');
+      await wait(1800);
+      while (!stopped && dm.budget > 120) { dm.budget -= 10; dmRender(); await wait(130); }
+      await wait(1300);
+      while (!stopped && DM[0].pct < 65) { dmMove(DM[0], Math.round(DM[0].pct) + 1); dmRender(); await wait(50); }
+      await wait(1600); if (stopped) return;
+      dm$('go').classList.add('tap');
       await wait(350); if (stopped) return;
-      dmGo(DM[dm.cat].find(x => x[0] === dmShown[0]), false);
-      await wait(3200); if (stopped) return;
-      dm$('done').hidden = true; dmRender();
+      dm$('go').classList.remove('tap'); dmGo();
+      await wait(3600); if (stopped) return;
+      dm$('done').hidden = true;
     }
     const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); if (!stopped) play(); } }, { threshold: 0.6 });
     seen.observe(box);
