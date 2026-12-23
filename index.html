@@ -965,14 +965,6 @@
   .hardpart em { font-style: normal; color: #9DBBF2; }
   .diff-grid { max-width: 860px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* ── WHAT THE SLIDERS DO ── */
-  .how-strip { padding: 4.5rem 2rem; }
-  .sl-inner { max-width: 1040px; margin: 0 auto; }
-  .sl-inner h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 2.25rem; }
-  .sl-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
-  .sl-steps li { border-top: 2px solid #4272C4; padding-top: 1.1rem; }
-  .sl-steps h3 { font-size: 1.45rem; margin-bottom: .4rem; }
-  .sl-steps p { color: var(--ink-mid); }
-  @media (max-width: 760px) { .how-strip { padding: 3.5rem 1.5rem; } .sl-steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
 
   @media (max-width: 900px) {
     .hero { min-height: 0; padding: 6rem 1.25rem 3rem; }
@@ -1088,6 +1080,71 @@
     .dm-cat { padding: 3px 0; }
   }
   @media (max-width: 359px) { #waitlist-form button { padding: 0 10px; font-size: 12px; } #waitlist-form input { padding-left: 10px; } }
+  /* ── HOW IT WORKS ── */
+  .hw { background: var(--bg-warm); padding: 5.5rem 2rem; }
+  .hw h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; text-align: center; color: var(--ink); margin-bottom: 2.75rem; text-wrap: balance; }
+  .hw h2 span { color: var(--brand); display: inline-block; }
+  .hw-steps { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; max-width: 1160px; margin: 0 auto; }
+  .hw-step { background: #fff; border-radius: 28px; padding: 18px 18px 26px; box-shadow: 0 10px 30px rgba(28,40,80,.08); }
+  .hw-step h3 { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; color: var(--ink); margin: 20px 6px 6px; }
+  .hw-step h3 i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #E4EDFA; color: #3560AE; font: 800 15px 'Plus Jakarta Sans', sans-serif; }
+  .hw-step > p { margin: 0 6px; font-size: 1rem; font-weight: 500; line-height: 1.55; color: var(--ink-mid); text-wrap: balance; }
+  .hw-main { background: #4272C4; box-shadow: 0 22px 50px rgba(53,96,174,.34); }
+  .hw-main h3, .hw-main > p { color: #fff; }
+  .hw-main h3 { font-size: 1.8rem; }
+  .hw-main h3 i { background: #fff; }
+  .hw-art { height: 212px; border-radius: 18px; background: var(--bg-warm); overflow: hidden; position: relative; }
+  .hw-art svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .hw-tick { width: 18px; height: 18px; margin-left: auto; color: #3560AE; stroke-width: 3; }
+  .hw-set { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 16px; }
+  .hw-total { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+  .hw-total span { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink-mid); }
+  .hw-moods { display: grid; gap: 6px; }
+  .hw-mood { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px 0 6px; border-radius: 12px; background: rgba(255,255,255,.6); font-size: 14px; font-weight: 700; color: var(--ink-mid); }
+  .hw-mood.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 2px #5B8AE0; }
+  .hw-mood .cat-ic, .hw-rank .cat-ic, .hw-pick .cat-ic { width: 28px; height: 28px; border-radius: 9px; }
+  .hw-mood .cat-ic svg, .hw-rank .cat-ic svg, .hw-pick .cat-ic svg { width: 17px; height: 17px; stroke-width: 1.8; }
+  .hw-find { background: rgba(255,255,255,.13); display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr); align-items: center; gap: 12px; padding: 0 16px; }
+  .hw-cloud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .hw-cloud .cat-ic { width: 100%; height: auto; aspect-ratio: 1; border-radius: 28%; background: #fff; }
+  .hw-cloud .cat-ic svg { width: 60%; height: 60%; stroke-width: 1.8; }
+  .hw-cloud .cat-ic:not(.on) { opacity: .28; }
+  .hw-cloud .on { box-shadow: 0 0 0 3px #142A42; }
+  .hw-arrow { width: 24px; height: 24px; color: #fff; stroke-width: 2.4; }
+  .hw-rank { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hw-rank li { position: relative; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 10px; border-radius: 13px; background: rgba(255,255,255,.86); font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .hw-rank li:first-child { height: 58px; background: #fff; font-size: 15px; box-shadow: 0 8px 20px rgba(20,42,66,.28); }
+  .hw-rank b { width: 12px; font-weight: 800; color: #3560AE; }
+  .hw-rank em { position: absolute; top: -10px; right: 10px; padding: 4px 10px; line-height: 1.2; border-radius: 100px; background: #142A42; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; }
+  .hw-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hw-map .st { stroke: #fff; stroke-width: 9; }
+  .hw-map .rt { stroke: #4272C4; stroke-width: 4; stroke-dasharray: 1 9; }
+  .hw-map circle { fill: #4272C4; stroke: #fff; stroke-width: 3; }
+  .hw-map .pin { fill: #142A42; stroke: none; }
+  .hw-map .hole { fill: #fff; stroke: none; }
+  .hw-pick { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px 0 10px; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgba(28,40,80,.16); font-size: 15px; font-weight: 700; color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hw-main.visible .hw-cloud .cat-ic:not(.on) { animation: hwDim 1s .5s both; }
+    .hw-main.visible .hw-rank li { animation: hwIn .5s 1.5s both var(--ease); }
+    .hw-main.visible .hw-rank li:nth-child(2) { animation-delay: 1.7s; }
+    .hw-main.visible .hw-rank li:nth-child(3) { animation-delay: 1.9s; }
+  }
+  @keyframes hwDim { from { opacity: 1; } }
+  @keyframes hwIn { from { opacity: 0; transform: translateX(-14px); } }
+  @media (max-width: 1100px) {
+    .hw { padding: 3.5rem 1rem; }
+    .hw h2 { margin-bottom: 1.75rem; }
+    .hw-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 460px; }
+    .hw-step { padding: 14px 14px 20px; border-radius: 24px; }
+    .hw-step h3 { margin-top: 14px; }
+  }
+  @media (max-width: 420px) {
+    .hw-find { grid-template-columns: minmax(0, .62fr) 18px minmax(0, 1.25fr); gap: 7px; padding: 0 10px; }
+    .hw-cloud { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .hw-arrow { width: 18px; }
+    .hw-rank li, .hw-rank li:first-child { font-size: 13px; gap: 6px; padding: 0 8px; }
+    .hw-rank .cat-ic { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .dm-picks li.new, .dm-live::before { animation: none; } }
 </style>
 </head>
@@ -1148,15 +1205,35 @@
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="how how-strip" id="how">
-  <div class="sl-inner">
-    <h2>How Sojourn™ works</h2>
-    <ol class="sl-steps">
-      <li><p class="diff-num">01</p><h3>Set your total</h3><p>For just you or the whole group.</p></li>
-      <li><p class="diff-num">02</p><h3>Adjust any category</h3><p>The others rebalance on their own.</p></li>
-      <li><p class="diff-num">03</p><h3>Discover and go</h3><p>Choose your favorite and head out.</p></li>
-    </ol>
-  </div>
+<section class="hw" id="how">
+  <h2>You choose. <span>We do the legwork.</span></h2>
+  <ol class="hw-steps">
+    <li class="hw-step" data-reveal>
+      <div class="hw-art hw-set" aria-hidden="true">
+        <p class="hw-total">$200 <span>for 2</span></p>
+        <div class="hw-moods"><span class="hw-mood on"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span>Dining<svg class="hw-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></span><span class="hw-mood on"><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span>Social<svg class="hw-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></span><span class="hw-mood"><span class="cat-ic" style="--c:#79C6A5;--ci:#2A7359"><svg viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-9-8 3 0 5 1 6.500 3C9 11 10 7 12 4c2 3 3 7 2.500 11 1.500-2 3.500-3 6.500-3-1 5-4 8-9 8z"/></svg></span>Wellness</span></div>
+      </div>
+      <h3><i>1</i>You set it.</h3>
+      <p>What you want to spend and what you're in the mood for.</p>
+    </li>
+    <li class="hw-step hw-main" data-reveal>
+      <div class="hw-art hw-find" aria-hidden="true">
+        <div class="hw-cloud"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic on" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#79C6A5;--ci:#2A7359"><svg viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-9-8 3 0 5 1 6.500 3C9 11 10 7 12 4c2 3 3 7 2.500 11 1.500-2 3.500-3 6.500-3-1 5-4 8-9 8z"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic on" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#6DB8C2;--ci:#24717D"><svg viewBox="0 0 24 24"><path d="M4 17v-5l2-5.500h12l2 5.500v5z"/><path d="M4 12h16"/><path d="M7 17v2.500"/><path d="M17 17v2.500"/><path d="M7.500 14.500h1"/><path d="M15.500 14.500h1"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#3E5C80;--ci:#2B4668"><svg viewBox="0 0 24 24"><path d="M3 19V6"/><path d="M3 16h18"/><path d="M21 19v-4a4 4 0 0 0-4-4h-6v5"/><path d="M5.500 11.500a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic on" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#79C6A5;--ci:#2A7359"><svg viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-9-8 3 0 5 1 6.500 3C9 11 10 7 12 4c2 3 3 7 2.500 11 1.500-2 3.500-3 6.500-3-1 5-4 8-9 8z"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span></div>
+        <svg class="hw-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+        <ol class="hw-rank"><li><b>1</b><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span>Rooftop dinner</span><em>Best fit</em></li><li><b>2</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span>Jazz club</span></li><li><b>3</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span>Cocktail bar</span></li></ol>
+      </div>
+      <h3><i>2</i>We find it.</h3>
+      <p>Sojourn™ reviews the options in real time and puts the best fit first.</p>
+    </li>
+    <li class="hw-step" data-reveal>
+      <div class="hw-art hw-go" aria-hidden="true">
+        <svg class="hw-map" viewBox="0 0 280 170" preserveAspectRatio="xMidYMin slice"><path class="st" d="M-10 52H290M-10 118H290M62-10V180M150-10V180M232-10V180M-10 170L120-10"/><path class="rt" d="M62 80V52H214"/><circle cx="62" cy="82" r="7"/><path class="pin" d="M214 54c-11-13-16-20-16-28a16 16 0 0 1 32 0c0 8-5 15-16 28z"/><circle class="hole" cx="214" cy="26" r="5.500"/></svg>
+        <p class="hw-pick"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span>Rooftop dinner<svg class="hw-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></p>
+      </div>
+      <h3><i>3</i>You go.</h3>
+      <p>Pick your favorite and head out.</p>
+    </li>
+  </ol>
 </section>
 
 <!-- HARD PART -->
