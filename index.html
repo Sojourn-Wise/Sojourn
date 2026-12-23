@@ -967,13 +967,12 @@
   /* ── WHAT THE SLIDERS DO ── */
   .how-strip { padding: 4.5rem 2rem; }
   .sl-inner { max-width: 1040px; margin: 0 auto; }
-  .sl-inner h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
-  .sl-sub { font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 500; color: var(--ink-mid); max-width: 58ch; margin: 1rem 0 2.75rem; }
+  .sl-inner h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 2.25rem; }
   .sl-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .sl-steps li { border-top: 2px solid #4272C4; padding-top: 1.1rem; }
   .sl-steps h3 { font-size: 1.45rem; margin-bottom: .4rem; }
   .sl-steps p { color: var(--ink-mid); }
-  @media (max-width: 760px) { .how-strip { padding: 3.5rem 1.5rem; } .sl-steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .sl-sub { margin-bottom: 2rem; } }
+  @media (max-width: 760px) { .how-strip { padding: 3.5rem 1.5rem; } .sl-steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
 
   @media (max-width: 900px) {
     .hero { min-height: 0; padding: 6rem 1.25rem 3rem; }
@@ -1035,12 +1034,12 @@
           <p class="dm-head"><b>Adjust your preferences</b><span id="dm-each"></span></p>
           <div id="dm-rows"></div>
           <div class="dm-picks">
-            <p class="dm-head"><b>Options that fit</b><span class="dm-live">Live</span></p>
+            <p class="dm-head"><b>Your picks</b><span class="dm-live">Live</span></p>
             <ul id="dm-picks"></ul>
             <button type="button" class="dm-more" id="dm-more" aria-expanded="false" aria-controls="dm-picks"></button>
           </div>
         </div>
-        <p class="dm-note">Try it: move any slider and watch your options change.</p>
+        <p class="dm-note">Try it yourself.</p>
       </div>
     </div>
   </div>
@@ -1049,12 +1048,11 @@
 <!-- WHAT THE SLIDERS DO -->
 <section class="how how-strip" id="how">
   <div class="sl-inner">
-    <h2>Interactive sliders</h2>
-    <p class="sl-sub">On Sojourn™, each slider narrows things down: one for your total, and one each for dining, social, experiences, wellness, transport, and stays.</p>
+    <h2>How Sojourn™ works</h2>
     <ol class="sl-steps">
-      <li><h3>Start with your total</h3><p>Set it for just you or the whole group.</p></li>
-      <li><h3>Adjust your preferences</h3><p>Give more to what you're in the mood for. The rest rebalance, so you never go over.</p></li>
-      <li><h3>Go</h3><p>Your picks change with you. Choose one and head out.</p></li>
+      <li><h3>Set your total</h3><p>What you want to spend, for just you or the whole group.</p></li>
+      <li><h3>Adjust any category</h3><p>Dining, social, experiences, wellness, transport, or stays. Put more toward one and the others rebalance.</p></li>
+      <li><h3>Go</h3><p>Your picks update with every change. Choose the one you like and head out.</p></li>
     </ol>
   </div>
 </section>
@@ -1252,11 +1250,11 @@
   }
 
   // ── Live slider demo: same six sliders and rebalancing as the app. ──
-  // kinds = sample types of places with a rough price per person
+  // kinds = sample types of places with a rough price per person. Bigger nights come first, so they show up once they fit.
   const DM = [
-    { name: 'Dining', color: '#E59A86', ink: '#A94B36', pct: 30, kinds: [['Sushi', 25],['Pasta', 20],['Steakhouse', 60],['Brunch', 18],['Ramen', 15],['Pizza', 12],['Tacos', 9],['Café', 4]] },
-    { name: 'Social', color: '#E6BC73', ink: '#805A1A', pct: 20, kinds: [['Cocktails', 18],['Rooftop', 25],['Live music', 15],['Wine bar', 14],['Jazz club', 22],['Arcade bar', 10],['Trivia night', 5]] },
-    { name: 'Experiences', color: '#A49BE0', ink: '#6458B8', pct: 20, kinds: [['Comedy', 20],['Museum', 15],['Boat tour', 40],['Pottery', 45],['Cooking class', 60],['Movies', 12],['Gallery', 4]] },
+    { name: 'Dining', color: '#E59A86', ink: '#A94B36', pct: 30, kinds: [['Omakase', 160],['Steakhouse', 90],['Sushi', 25],['Pasta', 20],['Brunch', 18],['Ramen', 15],['Pizza', 12],['Tacos', 9],['Café', 4]] },
+    { name: 'Social', color: '#E6BC73', ink: '#805A1A', pct: 20, kinds: [['Concert', 120],['Rooftop', 50],['Cocktails', 18],['Live music', 15],['Wine bar', 14],['Jazz club', 22],['Arcade bar', 10],['Trivia night', 5]] },
+    { name: 'Experiences', color: '#A49BE0', ink: '#6458B8', pct: 20, kinds: [['Theater', 110],['Boat tour', 60],['Comedy', 20],['Museum', 15],['Pottery', 45],['Movies', 12],['Gallery', 4]] },
     { name: 'Wellness', color: '#79C6A5', ink: '#2A7359', pct: 10, kinds: [['Massage', 70],['Sauna', 35],['Boxing', 25],['Yoga', 15],['Sound bath', 20],['Stretching', 8]] },
     { name: 'Transport', color: '#6DB8C2', ink: '#24717D', pct: 10, kinds: [['Rideshare', 10],['Private car', 40],['Water taxi', 9],['Bike share', 5],['Train', 3]] },
     { name: 'Stays', color: '#3E5C80', ink: '#2B4668', pct: 10, kinds: [['Hotel', 90],['Loft', 75],['Guesthouse', 60],['Studio', 45]] }
