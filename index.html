@@ -1547,8 +1547,9 @@
       await budgetTo(500);
       await slide(DM[2], 45);
       await budgetTo(1000);
-      await slide(DM[3], 40);
-      await slide(DM[0], 45);
+      await slide(DM[1], 40);
+      await slide(DM[3], 35);
+      await slide(DM[0], 35);
     }
     const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); if (!stopped) play(); } }, { threshold: 0.6 });
     seen.observe(box.querySelector('.dm-set'));
