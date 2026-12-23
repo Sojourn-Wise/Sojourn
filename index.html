@@ -1436,11 +1436,11 @@
   // kinds = sample types of places with a rough price per person. Bigger nights come first, so they show up once they fit.
   const DM = [
     { name: 'Dining', color: '#E59A86', ink: '#A94B36', pct: 30, kinds: [['Omakase', 160],['Steakhouse', 90],['Sushi', 25],['Pasta', 20],['Brunch', 18],['Ramen', 15],['Pizza', 12],['Tacos', 9],['Café', 4]] },
+    { name: 'Stays', color: '#3E5C80', ink: '#2B4668', pct: 10, kinds: [['Hotel', 90],['Loft', 75],['Guesthouse', 60],['Studio', 45]] },
     { name: 'Social', color: '#E6BC73', ink: '#805A1A', pct: 20, kinds: [['Supper club', 120],['Rooftop', 50],['Cocktails', 18],['Karaoke', 15],['Wine bar', 14],['Jazz club', 22],['Arcade bar', 10],['Trivia night', 5]] },
     { name: 'Experiences', color: '#A49BE0', ink: '#6458B8', pct: 20, kinds: [['Theater', 110],['Boat tour', 60],['Comedy', 20],['Museum', 15],['Pottery', 45],['Movies', 12],['Gallery', 4]] },
     { name: 'Wellness', color: '#79C6A5', ink: '#2A7359', pct: 10, kinds: [['Massage', 70],['Sauna', 35],['Boxing', 25],['Yoga', 15],['Sound bath', 20],['Stretching', 8]] },
-    { name: 'Transport', color: '#6DB8C2', ink: '#24717D', pct: 10, kinds: [['Rideshare', 10],['Private car', 40],['Water taxi', 9],['Bike share', 5],['Train', 3]] },
-    { name: 'Stays', color: '#3E5C80', ink: '#2B4668', pct: 10, kinds: [['Hotel', 90],['Loft', 75],['Guesthouse', 60],['Studio', 45]] }
+    { name: 'Transport', color: '#6DB8C2', ink: '#24717D', pct: 10, kinds: [['Rideshare', 10],['Private car', 40],['Water taxi', 9],['Bike share', 5],['Train', 3]] }
   ];
   const DM_ICONS = {
     Dining: '<path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/>',
@@ -1545,9 +1545,9 @@
     async function play() {
       await wait(1300);
       await budgetTo(500);
-      await slide(DM[1], 45);
+      await slide(DM[2], 45);
       await budgetTo(1000);
-      await slide(DM[2], 40);
+      await slide(DM[3], 40);
       await slide(DM[0], 45);
     }
     const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); if (!stopped) play(); } }, { threshold: 0.6 });
