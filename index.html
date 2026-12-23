@@ -965,14 +965,10 @@
   .hardpart em { font-style: normal; color: #9DBBF2; }
   .diff-grid { max-width: 860px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* ── WHY CARE ── */
-  .care { background: #4272C4; color: #fff; padding: 5rem 2rem; }
-  .care h2, .care h3 { color: #fff; }
-  .care h2 { max-width: 18ch; text-wrap: balance; }
-  .care-sub { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; margin: 1rem 0 3rem; text-wrap: balance; }
-  .care-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
-  .care-list h3 { font-size: 1.7rem; margin-bottom: .3rem; }
-  .care-list p { font-size: 1.05rem; font-weight: 500; max-width: 26ch; }
-  @media (max-width: 760px) { .care { padding: 4rem 1.5rem; } .care-sub { margin-bottom: 2.25rem; } .care-list { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .care-list p { max-width: none; } }
+  .care { background: #4272C4; color: #fff; padding: 5rem 2rem; text-align: center; }
+  .care h2 { color: #fff; text-wrap: balance; }
+  .care-sub { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; margin-top: 1rem; text-wrap: balance; }
+  @media (max-width: 760px) { .care { padding: 4rem 1.5rem; } }
 
   /* ── WHAT THE SLIDERS DO ── */
   .how-strip { padding: 4.5rem 2rem; }
@@ -1061,11 +1057,6 @@
   <div class="sl-inner">
     <h2>Great shouldn't depend on what you spend.</h2>
     <p class="care-sub">Whether it's $50 or $500, you should get the best experience it can buy.</p>
-    <ul class="care-list">
-      <li><h3>Discovery</h3><p>Find somewhere new, not the same three spots.</p></li>
-      <li><h3>Value</h3><p>Get the most out of every dollar, without settling.</p></li>
-      <li><h3>Control</h3><p>You decide what you're in the mood for.</p></li>
-    </ul>
   </div>
 </section>
 
