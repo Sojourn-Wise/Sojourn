@@ -1126,14 +1126,20 @@
   .hw-map .hole { fill: #fff; stroke: none; }
   .hw-pick { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 8px; border-radius: 12px; background: #fff; box-shadow: 0 8px 22px rgba(28,40,80,.16); font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
   @media (prefers-reduced-motion: no-preference) {
-    .visible .hw-track i { animation: hwSlide 1.1s .3s both var(--ease); }
-    .hw-main.visible .hw-cloud .cat-ic:not(.on) { animation: hwDim 1s .5s both; }
-    .hw-main.visible .hw-rank li { animation: hwIn .5s 1.5s both var(--ease); }
-    .hw-main.visible .hw-rank li:nth-child(2) { animation-delay: 1.7s; }
-    .hw-main.visible .hw-rank li:nth-child(3) { animation-delay: 1.9s; }
+    /* Each round waits on its first frame until .play, then runs slider, options, pick. */
+    .hw.anim .hw-track i { animation: hwSlide 1.1s .3s both var(--ease); }
+    .hw.anim .hw-cloud .cat-ic:not(.on) { animation: hwDim 1s .5s both; }
+    .hw.anim .hw-rank li { animation: hwIn .5s 1.5s both var(--ease); }
+    .hw.anim .hw-rank li:nth-child(2) { animation-delay: 1.7s; }
+    .hw.anim .hw-rank li:nth-child(3) { animation-delay: 1.9s; }
+    .hw.anim .hw-pick { animation: hwPick .5s 2.5s both var(--ease); }
+    .hw.anim:not(.play) :is(.hw-track i, .cat-ic, .hw-rank li, .hw-pick) { animation-play-state: paused; }
+    .hw-slide, .hw-cloud, .hw-rank, .hw-go { transition: opacity .3s; }
+    .hw.swap :is(.hw-slide, .hw-cloud, .hw-rank, .hw-go) { opacity: 0; }
   }
   @keyframes hwSlide { from { width: 20%; } }
   @keyframes hwDim { from { opacity: 1; } }
+  @keyframes hwPick { from { opacity: 0; transform: translateY(14px); } }
   @keyframes hwIn { from { opacity: 0; transform: translateX(-14px); } }
   /* Three across on anything wider than a phone */
   @media (max-width: 900px) {
@@ -1239,7 +1245,7 @@
       <div class="hw-art hw-find" aria-hidden="true">
         <div class="hw-cloud"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic on" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#79C6A5;--ci:#2A7359"><svg viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-9-8 3 0 5 1 6.500 3C9 11 10 7 12 4c2 3 3 7 2.500 11 1.500-2 3.500-3 6.500-3-1 5-4 8-9 8z"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic on" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#6DB8C2;--ci:#24717D"><svg viewBox="0 0 24 24"><path d="M4 17v-5l2-5.500h12l2 5.500v5z"/><path d="M4 12h16"/><path d="M7 17v2.500"/><path d="M17 17v2.500"/><path d="M7.500 14.500h1"/><path d="M15.500 14.500h1"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#3E5C80;--ci:#2B4668"><svg viewBox="0 0 24 24"><path d="M3 19V6"/><path d="M3 16h18"/><path d="M21 19v-4a4 4 0 0 0-4-4h-6v5"/><path d="M5.500 11.500a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0"/></svg></span><span class="cat-ic" style="--c:#A49BE0;--ci:#6458B8"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 0 0 0 3.4V17H3v-3.1a1.7 1.7 0 0 0 0-3.4z"/><path d="M14.5 7v2"/><path d="M14.5 11v2"/><path d="M14.5 15v2"/></svg></span><span class="cat-ic on" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="cat-ic" style="--c:#79C6A5;--ci:#2A7359"><svg viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-9-8 3 0 5 1 6.500 3C9 11 10 7 12 4c2 3 3 7 2.500 11 1.500-2 3.500-3 6.500-3-1 5-4 8-9 8z"/></svg></span><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span></div>
         <svg class="hw-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
-        <ol class="hw-rank"><li><b>1</b><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span>Rooftop dinner</span><em>Best fit</em></li><li><b>2</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span>Jazz club</span></li><li><b>3</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span>Cocktail bar</span></li></ol>
+        <ol class="hw-rank"><li><b>1</b><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="hw-name">Rooftop dinner</span><em>Best fit</em></li><li><b>2</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="hw-name">Jazz club</span></li><li><b>3</b><span class="cat-ic" style="--c:#E6BC73;--ci:#805A1A"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M7 7.5h10"/></svg></span><span class="hw-name">Cocktail bar</span></li></ol>
       </div>
       <h3><i>2</i>We find it.</h3>
       <p>Sojourn™ reviews the options in real time and puts the best fit first.</p>
@@ -1247,7 +1253,7 @@
     <li class="hw-step" data-reveal>
       <div class="hw-art hw-go" aria-hidden="true">
         <svg class="hw-map" viewBox="0 0 280 170" preserveAspectRatio="xMidYMin slice"><path class="st" d="M-10 52H290M-10 118H290M62-10V180M150-10V180M232-10V180M-10 170L120-10"/><path class="rt" d="M62 80V52H214"/><circle cx="62" cy="82" r="7"/><path class="pin" d="M214 54c-11-13-16-20-16-28a16 16 0 0 1 32 0c0 8-5 15-16 28z"/><circle class="hole" cx="214" cy="26" r="5.500"/></svg>
-        <p class="hw-pick"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span>Rooftop dinner<svg class="hw-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></p>
+        <p class="hw-pick"><span class="cat-ic" style="--c:#E59A86;--ci:#A94B36"><svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M18 21V3c-2.5 1.5-3.5 5-3 10h3"/></svg></span><span class="hw-name">Rooftop dinner</span><svg class="hw-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></p>
       </div>
       <h3><i>3</i>You go.</h3>
       <p>Pick your favorite and head out.</p>
@@ -1562,6 +1568,74 @@
   document.getElementById('email-input-2').addEventListener('keydown', e => {
     if (e.key === 'Enter') handleWaitlist2();
   });
+
+  // ── How it works: plays Dining, then switches to Stays and plays again. Replays when scrolled back to. ──
+  (function () {
+    const hw = document.getElementById('how');
+    if (!hw || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // picks = [category, name]; the first is the best fit and the one step 3 goes to
+    const ROUNDS = [
+      { cat: 'Dining', picks: [['Dining', 'Rooftop dinner'], ['Social', 'Jazz club'], ['Social', 'Cocktail bar']] },
+      { cat: 'Stays', picks: [['Stays', 'Boutique hotel'], ['Stays', 'Lakefront hotel'], ['Stays', 'Downtown loft']] }
+    ];
+    const HOLD = 5000, FADE = 300;
+    const one = s => hw.querySelector(s), all = s => [...hw.querySelectorAll(s)];
+    const track = one('.hw-track'), fill = one('.hw-track i'), pct = one('.hw-slide em');
+    let timers = [], playing = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+    function icon(el, name) {
+      const c = DM.find(d => d.name === name);
+      el.style.setProperty('--c', c.color);
+      el.style.setProperty('--ci', c.ink);
+      el.firstElementChild.innerHTML = DM_ICONS[name];
+    }
+    function show(round) {
+      const c = DM.find(d => d.name === round.cat);
+      one('.hw-slide b').textContent = round.cat;
+      one('.hw-slide').style.setProperty('--c', c.color);
+      pct.style.color = c.ink;
+      icon(one('.hw-slide .cat-ic'), round.cat);
+      all('.hw-rank li').forEach((li, i) => {
+        icon(li.querySelector('.cat-ic'), round.picks[i][0]);
+        li.querySelector('.hw-name').textContent = round.picks[i][1];
+      });
+      // The three lit options are the three that make the list
+      all('.hw-cloud .on').forEach((el, i) => icon(el, round.picks[(i + 1) % 3][0]));
+      icon(one('.hw-pick .cat-ic'), round.picks[0][0]);
+      one('.hw-pick .hw-name').textContent = round.picks[0][1];
+    }
+    // Keep the number in step with the moving slider
+    function label() { pct.textContent = Math.round(fill.getBoundingClientRect().width / track.getBoundingClientRect().width * 100) + '%'; }
+    function rewind(round) {
+      hw.classList.remove('play', 'anim');
+      show(round);
+      void hw.offsetWidth; // lets the animations start over
+      hw.classList.add('anim');
+      label();
+    }
+    function run() {
+      hw.classList.add('play');
+      const end = performance.now() + 1600;
+      (function tick() { label(); if (playing && performance.now() < end) requestAnimationFrame(tick); })();
+    }
+    function play() {
+      playing = true;
+      run();
+      later(() => hw.classList.add('swap'), HOLD);
+      later(() => { rewind(ROUNDS[1]); hw.classList.remove('swap'); run(); }, HOLD + FADE);
+    }
+    function reset() {
+      playing = false;
+      timers.forEach(clearTimeout);
+      timers = [];
+      hw.classList.remove('swap');
+      rewind(ROUNDS[0]);
+    }
+    reset();
+    new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !playing) play(); }, { threshold: 0.6 }).observe(one('.hw-main'));
+    new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting && playing) reset(); }, { rootMargin: '-15% 0px' }).observe(hw);
+  })();
 </script>
 </body>
 </html>
