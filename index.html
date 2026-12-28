@@ -330,6 +330,33 @@
     display: block;
   }
 
+  /* ── JOINED: waitlist number and personal share link ── */
+  .joined {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(28,40,80,.08);
+  }
+  .joined.visible { display: block; }
+  .joined:focus { outline: none; }
+  .joined .joined-num, .joined .joined-why, .joined .joined-mail { margin: 0; max-width: none; text-wrap: wrap; }
+  .joined .joined-num { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .joined .joined-why { margin-top: .2rem; font-size: .95rem; font-weight: 400; line-height: 1.45; color: var(--ink-mid); }
+  .joined-link { margin-top: .75rem; padding: .7rem .9rem; background: var(--bg-warm); border-radius: var(--radius); font-size: .95rem; font-weight: 600; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+  .joined-btns { display: flex; gap: .6rem; margin-top: .6rem; }
+  .joined-btns button { flex: 1; min-height: 44px; border: 1.5px solid #4272C4; border-radius: 100px; background: #fff; color: #3560AE; font: 700 .95rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+  .joined-btns .main { background: #4272C4; color: #fff; }
+  .joined-btns .main:hover { background: #3560AE; }
+  .joined-btns button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .joined .joined-mail { margin-top: .6rem; font-size: .85rem; font-weight: 400; line-height: 1.4; color: var(--ink-light); }
+  .joined [hidden] { display: none; }
+
   /* ── SCROLL INDICATOR ── */
   .scroll-hint {
     position: absolute;
@@ -982,7 +1009,7 @@
   .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 3.5rem; align-items: center; max-width: 1160px; margin: 0 auto; }
   .hero-text { align-items: flex-start; text-align: left; padding-top: 0; }
   .hero-eyebrow { margin-bottom: 1.1rem; }
-  @media (min-width: 961px) { .hero .success-msg { margin-left: 0; } }
+  @media (min-width: 961px) { .hero .success-msg, .hero .joined { margin-left: 0; } }
   .hero h1 { font-size: clamp(2.6rem, 4.7vw, 4rem); margin-bottom: 1rem; }
   .hero-sub { max-width: 44ch; margin-bottom: 1.5rem; }
   .hero-sub, .bottom-cta h2, .bottom-cta p { text-wrap: balance; }
@@ -1201,6 +1228,16 @@
         <div class="success-icon"></div>
         <span>You're on the list! Wherever you're headed next — Sojourn will be ready.</span>
       </div>
+      <div class="joined" id="joined" role="status" tabindex="-1">
+        <p class="joined-num"></p>
+        <p class="joined-why">Here's your personal link. Move up the list when friends join with it.</p>
+        <div class="joined-link"></div>
+        <div class="joined-btns">
+          <button type="button" class="joined-share">Share</button>
+          <button type="button" class="joined-copy">Copy link</button>
+        </div>
+        <p class="joined-mail">We'll email it to you too.</p>
+      </div>
       <p class="hero-fine">Early access is free. No credit card required.</p>
     </div>
     <div class="dm" id="demo" role="group" aria-label="Interactive preview of Sojourn">
@@ -1336,6 +1373,16 @@
     <span>You're on the list! Wherever you're headed next — Sojourn will be ready.</span>
   </div>
 
+  <div class="joined" id="joined-2" role="status" tabindex="-1">
+    <p class="joined-num"></p>
+    <p class="joined-why">Here's your personal link. Move up the list when friends join with it.</p>
+    <div class="joined-link"></div>
+    <div class="joined-btns">
+      <button type="button" class="joined-share">Share</button>
+      <button type="button" class="joined-copy">Copy link</button>
+    </div>
+    <p class="joined-mail">We'll email it to you too.</p>
+  </div>
   <p class="hero-fine" style="margin-top: 1rem; opacity: 1;">Free early access. Just launch news, no spam.</p>
 </section>
 
@@ -1390,14 +1437,55 @@
     }
   }
 
-  function showJoined(msgId, lead) {
-    const span = document.querySelector('#' + msgId + ' span');
-    if (span && lead && lead.rank) {
-      const link = lead.social_url || 'https://sojourn.kickoffpages.com';
-      span.innerHTML = "You're #" + Number(lead.rank) + " on the waitlist! Check your inbox for your personal share link, or " +
-        '<a href="' + encodeURI(link) + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">share it now</a> to move up.';
+  // Shows the waitlist # and the personal share link. If KickoffLabs sends no link,
+  // falls back to the short message, which points to the welcome email.
+  function showJoined(msgId, cardId, lead) {
+    const rank = Number(lead.rank);
+    const headline = rank ? "You're #" + rank + ' on the waitlist!' : "You're on the waitlist!";
+    const link = lead.social_url;
+    if (!/^https:\/\//.test(link || '')) {
+      document.querySelector('#' + msgId + ' span').textContent = headline + ' Check your inbox for your personal share link.';
+      document.getElementById(msgId).classList.add('visible');
+      return;
     }
-    document.getElementById(msgId).classList.add('visible');
+    const card = document.getElementById(cardId);
+    const linkBox = card.querySelector('.joined-link');
+    const copyBtn = card.querySelector('.joined-copy');
+    const shareBtn = card.querySelector('.joined-share');
+    card.querySelector('.joined-num').textContent = headline;
+    linkBox.textContent = link.replace(/^https:\/\/(www\.)?/, '');
+
+    copyBtn.onclick = async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(link); }
+      catch (e) {
+        // Older browsers: copy from a temporary field
+        const t = document.createElement('textarea');
+        t.value = link;
+        t.readOnly = true;
+        t.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        t.remove();
+      }
+      if (!ok) getSelection().selectAllChildren(linkBox);
+      copyBtn.textContent = ok ? 'Copied' : 'Press and hold the link';
+      setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2500);
+    };
+
+    // Opens the phone's own share menu (Messages, WhatsApp, Instagram...). Hidden where there isn't one.
+    shareBtn.hidden = !navigator.share;
+    copyBtn.classList.toggle('main', shareBtn.hidden);
+    shareBtn.classList.add('main');
+    shareBtn.onclick = async () => {
+      try { await navigator.share({ text: 'Join me on the Sojourn\u2122 waitlist:', url: link }); }
+      catch (e) { if (e.name !== 'AbortError') copyBtn.click(); } // closing the menu is not an error
+    };
+
+    card.classList.add('visible');
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'nearest' });
   }
 
   function waitlistFailed(inputId) {
@@ -1420,7 +1508,7 @@
     const lead = await joinWaitlist(email);
     if (!lead) { waitlistFailed('email-input'); return; }
     document.getElementById('waitlist-form').style.display = 'none';
-    showJoined('success-msg', lead);
+    showJoined('success-msg', 'joined', lead);
     document.querySelector('.hero-fine').style.display = 'none';
   }
 
@@ -1435,7 +1523,7 @@
     const lead = await joinWaitlist(email);
     if (!lead) { waitlistFailed('email-input-2'); return; }
     document.getElementById('waitlist-form-2').style.display = 'none';
-    showJoined('success-msg-2', lead);
+    showJoined('success-msg-2', 'joined-2', lead);
   }
 
   // ── Live slider demo: same six sliders and rebalancing as the app. ──
