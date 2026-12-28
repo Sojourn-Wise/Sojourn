@@ -1442,8 +1442,8 @@
   function showJoined(msgId, cardId, lead) {
     const rank = Number(lead.rank);
     const headline = rank ? "You're #" + rank + ' on the waitlist!' : "You're on the waitlist!";
-    const link = lead.social_url;
-    if (!/^https:\/\//.test(link || '')) {
+    const link = (lead.social_url || '').split('#')[0]; // drops the #waitlist KickoffLabs keeps from the signup page
+    if (!/^https:\/\//.test(link)) {
       document.querySelector('#' + msgId + ' span').textContent = headline + ' Check your inbox for your personal share link.';
       document.getElementById(msgId).classList.add('visible');
       return;
