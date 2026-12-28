@@ -1391,6 +1391,7 @@
   <a href="/" class="footer-logo">So<span>journ</span></a>
   <p class="footer-copy">© 2026 Sojourn™. Patent pending.</p>
   <ul class="footer-links">
+    <li><a href="/privacy.html">Privacy</a></li>
     <li><a href="mailto:chris@sojournwise.com">Contact</a></li>
   </ul>
 </footer>
@@ -1418,14 +1419,43 @@
   // This is the same public signup endpoint sojourn.kickoffpages.com uses (no key needed).
   const KOL_CAMPAIGN_ID = '196808';
 
+  // Where this visitor came from, read from the link they tapped, for example
+  // /?utm_source=instagram&utm_medium=creator&utm_campaign=jan-test&utm_content=video-1
+  // The link is kept for this browser tab only, so a visit to the privacy page
+  // loses neither the source nor a friend's referral credit (?kid= in the link).
+  const SOURCE_FIELDS = { utm_source: 'signup_source', utm_medium: 'signup_medium', utm_campaign: 'signup_campaign', utm_content: 'signup_content' };
+
+  function readEntryUrl() {
+    const here = window.location.href;
+    const has = url => { const q = new URL(url).searchParams; return q.has('kid') || Object.keys(SOURCE_FIELDS).some(k => q.has(k)); };
+    try {
+      if (has(here)) sessionStorage.setItem('sj-entry', here);
+      return sessionStorage.getItem('sj-entry') || here;
+    } catch (e) { return here; } // storage blocked: use the current address
+  }
+
+  function readSource(url) {
+    const params = new URL(url).searchParams;
+    const found = {};
+    for (const [param, field] of Object.entries(SOURCE_FIELDS)) {
+      const value = (params.get(param) || '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').slice(0, 60);
+      if (value) found[field] = value;
+    }
+    if (!found.signup_source) found.signup_source = params.has('kid') ? 'friend-link' : 'direct';
+    return found;
+  }
+  const entryUrl = readEntryUrl();
+  const signupSource = readSource(entryUrl);
+
   // Returns the KickoffLabs lead (with rank and social_url), or null if it failed.
   async function joinWaitlist(email) {
     try {
       const fd = new FormData();
       fd.append('list_id', KOL_CAMPAIGN_ID);
       fd.append('email', email);
-      fd.append('__url', window.location.href);
+      fd.append('__url', entryUrl);
       fd.append('__user_agent', navigator.userAgent);
+      for (const [field, value] of Object.entries(signupSource)) fd.append(field, value);
       const res = await fetch('https://leads.kickofflabs.com/lead/' + KOL_CAMPAIGN_ID, {
         method: 'POST', body: fd, credentials: 'omit'
       });
